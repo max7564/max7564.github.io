@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Max Kim — Quantum Cyber Security Engineering &amp; AI Art Studio</title>
+  <title>Max Kim — Quantum Cyber Security, Apps &amp; AI Art Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -52,9 +52,6 @@
     .glow-cyan {
       box-shadow: 0 0 36px -10px rgba(56, 189, 248, 0.25);
     }
-    .glow-amber {
-      box-shadow: 0 0 36px -10px rgba(245, 158, 11, 0.24);
-    }
     .form-highlight {
       animation: pulseRing 1.4s ease-out;
     }
@@ -72,59 +69,69 @@
        class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300 max-w-sm">
     <div class="glass-card rounded-xl px-4 py-3 flex items-center gap-3 shadow-2xl border border-sky-400/30">
       <i data-lucide="check-circle-2" class="w-5 h-5 text-sky-400 shrink-0"></i>
-      <span id="toast-message" class="text-sm text-slate-100 font-medium">Copied to clipboard</span>
+      <span id="toast-message" class="text-sm text-slate-100 font-medium">Copied</span>
     </div>
   </div>
 
   <!-- Navigation -->
   <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-obsidian/85 backdrop-blur-md">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="h-16 flex items-center justify-between gap-4">
-        <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+      <div class="h-16 flex items-center justify-between gap-3">
+        <a href="#top" class="flex items-center gap-2.5 shrink-0">
           <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-sky-500/20 via-slate-900 to-amber-500/20 border border-slate-700/80 flex items-center justify-center">
             <span class="text-sm font-extrabold tracking-tight bg-gradient-to-r from-sky-400 to-amber-400 bg-clip-text text-transparent">MK</span>
           </div>
           <div class="leading-tight">
             <span class="block text-sm font-bold text-white tracking-tight">Max Kim</span>
-            <span class="block text-[11px] text-slate-400">Quantum Security · AI Art</span>
+            <span id="nav-subtitle" class="block text-[11px] text-slate-400">Quantum Security · Apps · AI Art</span>
           </div>
         </a>
 
-        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300" aria-label="Primary">
-          <a href="#services" class="hover:text-white transition-colors">Services</a>
-          <a href="#awards" class="hover:text-white transition-colors">Awards &amp; Honors</a>
-          <a href="#showcase" class="hover:text-white transition-colors">Showcase</a>
-          <a href="#about" class="hover:text-white transition-colors">Background</a>
+        <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-slate-300 whitespace-nowrap" aria-label="Primary">
+          <a href="#services" data-i18n="nav_services" class="hover:text-white transition-colors whitespace-nowrap">Services</a>
+          <a href="#projects" data-i18n="nav_projects" class="hover:text-white transition-colors whitespace-nowrap">Apps &amp; Open Source</a>
+          <a href="#awards" data-i18n="nav_awards" class="hover:text-white transition-colors whitespace-nowrap">Awards</a>
+          <a href="#showcase" data-i18n="nav_showcase" class="hover:text-white transition-colors whitespace-nowrap">AI Art</a>
+          <a href="#about" data-i18n="nav_about" class="hover:text-white transition-colors whitespace-nowrap">Background</a>
         </nav>
 
-        <div class="hidden md:flex items-center gap-3">
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- Language Switcher -->
+          <div class="flex items-center bg-surface border border-slate-800 rounded-lg p-0.5 shrink-0" role="group" aria-label="Language selector">
+            <button type="button" data-lang="en" class="lang-btn whitespace-nowrap px-2 py-1 rounded-md text-[11px] font-semibold transition-colors bg-slate-800 text-white">EN</button>
+            <button type="button" data-lang="ko" class="lang-btn whitespace-nowrap px-2 py-1 rounded-md text-[11px] font-semibold transition-colors text-slate-400 hover:text-white">한국어</button>
+            <button type="button" data-lang="ja" class="lang-btn whitespace-nowrap px-2 py-1 rounded-md text-[11px] font-semibold transition-colors text-slate-400 hover:text-white">日本語</button>
+            <button type="button" data-lang="zh" class="lang-btn whitespace-nowrap px-2 py-1 rounded-md text-[11px] font-semibold transition-colors text-slate-400 hover:text-white">中文</button>
+          </div>
+
           <button id="nav-copy-email" type="button"
-                  class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-white px-3 py-2 rounded-lg border border-slate-800 hover:border-slate-700 bg-surface/60 transition-colors">
+                  class="hidden xl:inline-flex items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-white px-3 py-2 rounded-lg border border-slate-800 hover:border-slate-700 bg-surface/60 transition-colors">
             <i data-lucide="mail" class="w-3.5 h-3.5 text-sky-400"></i>
             <span>max7564@gmail.com</span>
           </button>
-          <a href="#contact"
-             class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-950 bg-gradient-to-r from-sky-400 to-amber-400 hover:from-sky-300 hover:to-amber-300 px-4 py-2 rounded-lg transition-all shadow-lg">
-            <span>Request Work</span>
-            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-          </a>
-        </div>
 
-        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false"
-                class="md:hidden p-2 rounded-lg border border-slate-800 text-slate-300 hover:text-white hover:bg-surface">
-          <i data-lucide="menu" class="w-5 h-5"></i>
-        </button>
+          <a href="#contact" data-i18n="nav_cta"
+             class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-slate-950 bg-gradient-to-r from-sky-400 to-amber-400 hover:from-sky-300 hover:to-amber-300 px-3.5 py-2 rounded-lg transition-all shadow-lg shrink-0">
+            Request Work
+          </a>
+
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false"
+                  class="lg:hidden p-2 rounded-lg border border-slate-800 text-slate-300 hover:text-white hover:bg-surface">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
       </div>
     </div>
 
     <!-- Mobile Drawer -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800/80 bg-surface/95 backdrop-blur-md">
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-800/80 bg-surface/95 backdrop-blur-md">
       <div class="px-4 py-4 space-y-2">
-        <a href="#services" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800/70">Services</a>
-        <a href="#awards" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800/70">Awards &amp; Honors</a>
-        <a href="#showcase" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800/70">Showcase</a>
-        <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800/70">Background</a>
-        <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-950 bg-gradient-to-r from-sky-400 to-amber-400 text-center mt-2">Request Work</a>
+        <a href="#services" data-i18n="nav_services" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800/70">Services</a>
+        <a href="#projects" data-i18n="nav_projects" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800/70">Apps &amp; Open Source</a>
+        <a href="#awards" data-i18n="nav_awards" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800/70">Awards</a>
+        <a href="#showcase" data-i18n="nav_showcase" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800/70">AI Art</a>
+        <a href="#about" data-i18n="nav_about" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800/70">Background</a>
+        <a href="#contact" data-i18n="nav_cta" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-950 bg-gradient-to-r from-sky-400 to-amber-400 text-center mt-2">Request Work</a>
       </div>
     </div>
   </header>
@@ -139,78 +146,75 @@
             <div class="flex flex-wrap items-center gap-2.5">
               <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                Available for Consulting &amp; Creative Commissions
+                <span data-i18n="hero_badge_avail">Available for Consulting, App Dev &amp; Commissions</span>
               </span>
               <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-slate-800/80 text-slate-300 border border-slate-700/80">
                 <i data-lucide="globe" class="w-3.5 h-3.5 text-sky-400"></i>
-                Seoul · Remote Worldwide (EN / KR)
+                <span data-i18n="hero_badge_loc">Seoul · Remote Worldwide (EN / KR)</span>
               </span>
             </div>
 
-            <h1 class="text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight text-white leading-[1.1]">
-              <span class="text-sky-400">Quantum Cyber Security</span>
-              <span class="block text-slate-200">meets</span>
-              <span class="bg-gradient-to-r from-amber-300 via-amber-400 to-orange-400 bg-clip-text text-transparent">AI Art &amp; Cinema.</span>
+            <h1 class="text-4xl sm:text-5xl lg:text-[3.2rem] font-extrabold tracking-tight text-white leading-[1.12]">
+              <span data-i18n="hero_h1_1" class="text-sky-400 block">Quantum Cyber Security</span>
+              <span data-i18n="hero_h1_2" class="text-slate-200 block">Apps, Desktop Software &amp;</span>
+              <span data-i18n="hero_h1_3" class="bg-gradient-to-r from-amber-300 via-amber-400 to-orange-400 bg-clip-text text-transparent block">AI Art &amp; Cinema.</span>
             </h1>
 
-            <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
-              I'm <strong class="text-white font-semibold">Max Kim</strong> (Donghyun Kim) — a Quantum Cyber Security Engineer specializing in <strong class="text-sky-300 font-medium">software and firmware</strong> protection, and an award-winning <strong class="text-amber-300 font-medium">AI artist &amp; visual designer</strong> crafting magazine covers, posters, and short films.
+            <p data-i18n="hero_desc" class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+              I'm Max Kim (Donghyun Kim) — a Quantum Cyber Security Engineer (software &amp; firmware), open-source desktop &amp; mobile app developer (Project Max, Pocketlendor, Soso Diary, 약먹자), and award-winning AI artist &amp; visual designer.
             </p>
 
             <div class="flex flex-wrap items-center gap-3.5 pt-2">
               <a href="#contact"
                  class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold text-slate-950 bg-gradient-to-r from-sky-400 to-amber-400 hover:from-sky-300 hover:to-amber-300 transition-all shadow-lg">
                 <i data-lucide="send" class="w-4 h-4"></i>
-                <span>Start a Project Request</span>
+                <span data-i18n="hero_cta_primary">Start a Project Request</span>
               </a>
-              <a href="#services"
+              <a href="#projects"
                  class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-semibold text-slate-100 bg-surface hover:bg-surfaceLight border border-slate-700/80 transition-colors">
-                <span>Explore Services</span>
+                <span data-i18n="hero_cta_secondary">View Apps &amp; Projects</span>
                 <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400"></i>
               </a>
             </div>
 
-            <!-- Verified Quick Proof Bar -->
             <div class="grid grid-cols-3 gap-3 sm:gap-5 pt-4 border-t border-slate-800/80 max-w-xl">
               <div>
-                <p class="text-xl sm:text-2xl font-bold text-amber-300">Grand Prize</p>
-                <p class="text-xs text-slate-400 mt-0.5">AICU Vol. 31 Cover Sprint</p>
+                <p class="text-lg sm:text-2xl font-bold text-amber-300" data-i18n="stat_1_title">Grand Prize</p>
+                <p class="text-xs text-slate-400 mt-0.5" data-i18n="stat_1_sub">AICU Vol. 31 Cover Sprint</p>
               </div>
               <div>
-                <p class="text-xl sm:text-2xl font-bold text-sky-300">SW + FW</p>
-                <p class="text-xs text-slate-400 mt-0.5">Quantum Security &amp; Crypto</p>
+                <p class="text-lg sm:text-2xl font-bold text-sky-300" data-i18n="stat_2_title">SW · FW · Apps</p>
+                <p class="text-xs text-slate-400 mt-0.5" data-i18n="stat_2_sub">Quantum, Desktop &amp; Mobile</p>
               </div>
               <div>
-                <p class="text-xl sm:text-2xl font-bold text-white">NYU EE</p>
-                <p class="text-xs text-slate-400 mt-0.5">Tandon Engineering · Patent</p>
+                <p class="text-lg sm:text-2xl font-bold text-white" data-i18n="stat_3_title">NYU EE</p>
+                <p class="text-xs text-slate-400 mt-0.5" data-i18n="stat_3_sub">Tandon Engineering · Patent</p>
               </div>
             </div>
           </div>
 
-          <!-- Hero Visual Card -->
           <div class="lg:col-span-5">
             <div class="glass-card rounded-2xl p-3 glow-cyan">
               <div class="relative rounded-xl overflow-hidden bg-slate-950 aspect-[16/10]">
                 <img src="assets/hero-quantum-art.jpg"
-                     alt="Abstract architectural visualization of post-quantum lattice cryptography and luminous creative streams"
+                     alt="Post-quantum cryptography and luminous creative streams"
                      class="w-full h-full object-cover max-w-full" />
                 <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent"></div>
-                <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-2">
-                    <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/30 backdrop-blur-sm">PQC &amp; Firmware</span>
-                    <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/30 backdrop-blur-sm">AI Visual Direction</span>
-                  </div>
+                <div class="absolute bottom-3 left-3 right-3 flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/30 backdrop-blur-sm">PQC &amp; Firmware</span>
+                  <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 backdrop-blur-sm">Desktop &amp; iOS/Android</span>
+                  <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/30 backdrop-blur-sm">AI Visuals</span>
                 </div>
               </div>
               <div class="mt-3 px-2 pb-1 flex items-center justify-between text-xs text-slate-400">
                 <span class="flex items-center gap-1.5">
                   <i data-lucide="shield-check" class="w-4 h-4 text-sky-400"></i>
-                  Engineering Precision
+                  <span data-i18n="hero_card_left">Engineering Precision</span>
                 </span>
                 <span class="text-slate-600">×</span>
                 <span class="flex items-center gap-1.5">
                   <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i>
-                  Editorial Artistry
+                  <span data-i18n="hero_card_right">Editorial Artistry</span>
                 </span>
               </div>
             </div>
@@ -224,130 +228,136 @@
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div class="max-w-2xl">
-            <p class="text-xs font-semibold uppercase tracking-widest text-sky-400 mb-2">Services &amp; Capabilities</p>
-            <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Two disciplines, one studio.</h2>
-            <p class="text-slate-400 mt-3 text-sm sm:text-base">
-              Commission specialized quantum cybersecurity engineering for software and firmware, or partner on AI-driven artwork, posters, and narrative films.
+            <p class="text-xs font-semibold uppercase tracking-widest text-sky-400 mb-2" data-i18n="services_kicker">Services &amp; Capabilities</p>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight" data-i18n="services_heading">Security, software &amp; creative studio.</h2>
+            <p class="text-slate-400 mt-3 text-sm sm:text-base" data-i18n="services_sub">
+              Commission quantum cybersecurity engineering, cross-platform desktop &amp; mobile app development, or AI-driven artwork, posters, and short films.
             </p>
           </div>
 
-          <!-- Discipline Filter Controls -->
-          <div class="inline-flex flex-wrap items-center gap-2 bg-surface p-1.5 rounded-xl border border-slate-800 self-start md:self-auto" role="tablist" aria-label="Filter services">
+          <div class="inline-flex flex-wrap items-center gap-1.5 bg-surface p-1.5 rounded-xl border border-slate-800 self-start md:self-auto" role="tablist" aria-label="Filter services">
             <button type="button" data-service-filter="all" role="tab" aria-selected="true"
-                    class="service-filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-all bg-slate-800 text-white shadow">
-              All Services (6)
+                    class="service-filter-btn px-3 py-2 rounded-lg text-xs font-semibold transition-all bg-slate-800 text-white shadow" data-i18n="filter_all">
+              All (6)
             </button>
             <button type="button" data-service-filter="quantum" role="tab" aria-selected="false"
-                    class="service-filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-sky-300">
-              Quantum Security (3)
+                    class="service-filter-btn px-3 py-2 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-sky-300" data-i18n="filter_quantum">
+              Quantum Security
+            </button>
+            <button type="button" data-service-filter="apps" role="tab" aria-selected="false"
+                    class="service-filter-btn px-3 py-2 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-emerald-300" data-i18n="filter_apps">
+              Apps &amp; Desktop
             </button>
             <button type="button" data-service-filter="creative" role="tab" aria-selected="false"
-                    class="service-filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-amber-300">
-              AI Art &amp; Design (3)
+                    class="service-filter-btn px-3 py-2 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-amber-300" data-i18n="filter_creative">
+              AI Art &amp; Film
             </button>
           </div>
         </div>
 
-        <div id="services-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- Populated dynamically by JS -->
+        <div id="services-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- Software, Open-Source Desktop & Mobile Apps Section -->
+    <section id="projects" class="py-16 lg:py-24 bg-surface/40 border-b border-slate-800/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div class="max-w-2xl">
+            <p class="text-xs font-semibold uppercase tracking-widest text-emerald-400 mb-2" data-i18n="projects_kicker">Product &amp; Software Engineering</p>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight" data-i18n="projects_heading">Open-source desktop &amp; mobile apps.</h2>
+            <p class="text-slate-400 mt-3 text-sm sm:text-base" data-i18n="projects_sub">
+              End-to-end engineering from cross-platform open-source desktop tools (Project Max) to shipped iOS and Android applications.
+            </p>
+          </div>
+
+          <div class="inline-flex flex-wrap items-center gap-1.5 bg-obsidian/80 p-1.5 rounded-xl border border-slate-800 self-start md:self-auto" role="tablist" aria-label="Filter software projects">
+            <button type="button" data-project-filter="all" role="tab" aria-selected="true"
+                    class="project-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-white transition-all" data-i18n="proj_filter_all">
+              All Projects
+            </button>
+            <button type="button" data-project-filter="desktop" role="tab" aria-selected="false"
+                    class="project-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-sky-300 transition-all" data-i18n="proj_filter_desktop">
+              Desktop Open Source
+            </button>
+            <button type="button" data-project-filter="mobile" role="tab" aria-selected="false"
+                    class="project-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-emerald-300 transition-all" data-i18n="proj_filter_mobile">
+              Mobile Apps
+            </button>
+          </div>
         </div>
+
+        <div id="projects-grid" class="grid md:grid-cols-2 gap-6"></div>
       </div>
     </section>
 
     <!-- Awards & Honors Section -->
-    <section id="awards" class="py-16 lg:py-24 bg-surface/40 border-b border-slate-800/70">
+    <section id="awards" class="py-16 lg:py-24 border-b border-slate-800/70">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div class="max-w-2xl">
-            <p class="text-xs font-semibold uppercase tracking-widest text-amber-400 mb-2">Recognition &amp; Credentials</p>
-            <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Awards, honors &amp; patent.</h2>
-            <p class="text-slate-400 mt-3 text-sm sm:text-base">
-              International AI art prizes, published magazine cover art, and intellectual property milestones.
+            <p class="text-xs font-semibold uppercase tracking-widest text-amber-400 mb-2" data-i18n="awards_kicker">Recognition &amp; Credentials</p>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight" data-i18n="awards_heading">Awards, honors &amp; patent.</h2>
+            <p class="text-slate-400 mt-3 text-sm sm:text-base" data-i18n="awards_sub">
+              International AI art prizes, contest selections, published magazine cover art, and intellectual property milestones.
             </p>
           </div>
 
-          <div class="inline-flex flex-wrap items-center gap-2 bg-obsidian/80 p-1.5 rounded-xl border border-slate-800 self-start md:self-auto" role="tablist" aria-label="Filter awards and credentials">
+          <div class="inline-flex flex-wrap items-center gap-2 bg-surface p-1.5 rounded-xl border border-slate-800 self-start md:self-auto" role="tablist" aria-label="Filter awards and credentials">
             <button type="button" data-award-filter="all" role="tab" aria-selected="true"
-                    class="award-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-white transition-all">
+                    class="award-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-white transition-all" data-i18n="award_filter_all">
               All
             </button>
             <button type="button" data-award-filter="award" role="tab" aria-selected="false"
-                    class="award-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-amber-300 transition-all">
+                    class="award-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-amber-300 transition-all" data-i18n="award_filter_awards">
               Awards
             </button>
             <button type="button" data-award-filter="credential" role="tab" aria-selected="false"
-                    class="award-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-sky-300 transition-all">
+                    class="award-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-sky-300 transition-all" data-i18n="award_filter_cred">
               Patent &amp; Engineering
             </button>
           </div>
         </div>
 
-        <div id="awards-grid" class="grid md:grid-cols-2 gap-5">
-          <!-- Populated dynamically by JS -->
-        </div>
+        <div id="awards-grid" class="grid md:grid-cols-2 gap-5"></div>
       </div>
     </section>
 
     <!-- Selected Creative & Technical Showcase -->
-    <section id="showcase" class="py-16 lg:py-24 border-b border-slate-800/70">
+    <section id="showcase" class="py-16 lg:py-24 bg-surface/40 border-b border-slate-800/70">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl mb-10">
-          <p class="text-xs font-semibold uppercase tracking-widest text-amber-400 mb-2">Selected Portfolio</p>
-          <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Featured works &amp; exhibitions.</h2>
-          <p class="text-slate-400 mt-3 text-sm sm:text-base">
+          <p class="text-xs font-semibold uppercase tracking-widest text-amber-400 mb-2" data-i18n="showcase_kicker">Selected Portfolio</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight" data-i18n="showcase_heading">Featured works &amp; exhibitions.</h2>
+          <p class="text-slate-400 mt-3 text-sm sm:text-base" data-i18n="showcase_sub">
             Click any featured visual to inspect the full artwork and project notes.
           </p>
         </div>
 
-        <!-- Visual Cards (with Lightbox) -->
-        <div id="featured-visuals-grid" class="grid md:grid-cols-3 gap-6 mb-8">
-          <!-- Populated dynamically by JS -->
-        </div>
+        <div id="featured-visuals-grid" class="grid md:grid-cols-3 gap-6 mb-8"></div>
 
-        <!-- Additional Selected Works Strip -->
         <div class="glass-card rounded-2xl p-6">
-          <div class="flex items-center justify-between gap-4 mb-4">
-            <h3 class="text-sm font-semibold text-white uppercase tracking-wider">Additional 2026 Creative &amp; Film Works</h3>
-            <span class="text-xs text-slate-400">Posters · Short Films · Procedural Art</span>
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+            <h3 class="text-sm font-semibold text-white uppercase tracking-wider" data-i18n="additional_works_title">Additional 2026 Creative &amp; Film Works</h3>
+            <span class="text-xs text-slate-400" data-i18n="additional_works_sub">Posters · Short Films · Procedural Art</span>
           </div>
-          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="p-4 rounded-xl bg-obsidian/70 border border-slate-800/90">
-              <span class="text-[11px] font-semibold text-amber-300 uppercase tracking-wide">Animated Short Film</span>
-              <h4 class="text-sm font-semibold text-white mt-1">The Use of an Empty Space</h4>
-              <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">빈칸의 쓸모 — Procedural short animated film exploring how absence transforms meaning; featured on SVAIFF KOREA 2026 &amp; AI-ARTS.org.</p>
-            </div>
-            <div class="p-4 rounded-xl bg-obsidian/70 border border-slate-800/90">
-              <span class="text-[11px] font-semibold text-amber-300 uppercase tracking-wide">AI Editorial Poster</span>
-              <h4 class="text-sm font-semibold text-white mt-1">Dokkaebi Night Repair Shop</h4>
-              <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">도깨비 야간수선소 — 300 dpi folklore poster reimagining Korea's dokkaebi as a late-night Euljiro repair craftsperson.</p>
-            </div>
-            <div class="p-4 rounded-xl bg-obsidian/70 border border-slate-800/90">
-              <span class="text-[11px] font-semibold text-amber-300 uppercase tracking-wide">A2 Campaign Poster</span>
-              <h4 class="text-sm font-semibold text-white mt-1">One File, Countless Nights</h4>
-              <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">파일 하나, 수많은 밤 — Public-interest IP protection poster visualizing research blueprints folded into a paper airplane.</p>
-            </div>
-            <div class="p-4 rounded-xl bg-obsidian/70 border border-slate-800/90">
-              <span class="text-[11px] font-semibold text-amber-300 uppercase tracking-wide">Procedural Digital Art</span>
-              <h4 class="text-sm font-semibold text-white mt-1">Vessel of Memory</h4>
-              <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">기억의 그릇 — High-resolution (6400×5400) algorithmic moon-jar artwork rendered with Python, NumPy, and Pillow.</p>
-            </div>
-          </div>
+          <div id="additional-works-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
         </div>
       </div>
     </section>
 
     <!-- Background & Technical Stack -->
-    <section id="about" class="py-16 lg:py-24 bg-surface/40 border-b border-slate-800/70">
+    <section id="about" class="py-16 lg:py-24 border-b border-slate-800/70">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid lg:grid-cols-12 gap-10 items-start">
           <div class="lg:col-span-5 space-y-4">
-            <p class="text-xs font-semibold uppercase tracking-widest text-sky-400">About Max Kim</p>
-            <h2 class="text-3xl font-bold text-white tracking-tight">Electrical engineering rigor, creative studio agility.</h2>
-            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-              Trained in Electrical Engineering at <strong class="text-white">New York University (Tandon School of Engineering)</strong> and experienced across cryptographic engineering, cloud operations, and generative media, I bridge hardware-level security with compelling visual storytelling.
+            <p class="text-xs font-semibold uppercase tracking-widest text-sky-400" data-i18n="about_kicker">About Max Kim</p>
+            <h2 class="text-3xl font-bold text-white tracking-tight" data-i18n="about_heading">Electrical engineering rigor, full-stack &amp; creative agility.</h2>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed" data-i18n="about_p1">
+              Trained in Electrical Engineering at New York University (Tandon School of Engineering) and experienced across cryptographic engineering, open-source desktop software, mobile apps, and generative media, I bridge hardware-level security with polished user experiences.
             </p>
-            <p class="text-sm text-slate-400 leading-relaxed">
-              Fluent in both <strong class="text-slate-200">English (C2)</strong> and <strong class="text-slate-200">Korean (C2)</strong>, I collaborate smoothly with global engineering teams, research labs, publishers, and creative directors.
+            <p class="text-sm text-slate-400 leading-relaxed" data-i18n="about_p2">
+              Fluent in English (C2) and Korean (C2), I collaborate smoothly with global engineering teams, research labs, publishers, and creative directors.
             </p>
           </div>
 
@@ -356,13 +366,14 @@
               <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-400/25 flex items-center justify-center">
                 <i data-lucide="cpu" class="w-5 h-5 text-sky-400"></i>
               </div>
-              <h3 class="text-base font-bold text-white">Engineering Stack</h3>
+              <h3 class="text-base font-bold text-white" data-i18n="stack_title">Engineering Stack</h3>
               <div class="flex flex-wrap gap-2 pt-1">
                 <span class="px-2.5 py-1 rounded-md text-xs bg-slate-800/90 text-sky-200 border border-slate-700/80">Keypair &amp; PQC</span>
+                <span class="px-2.5 py-1 rounded-md text-xs bg-slate-800/90 text-emerald-200 border border-slate-700/80">iOS &amp; Android</span>
+                <span class="px-2.5 py-1 rounded-md text-xs bg-slate-800/90 text-emerald-200 border border-slate-700/80">Desktop (Win/Linux)</span>
                 <span class="px-2.5 py-1 rounded-md text-xs bg-slate-800/90 text-slate-200 border border-slate-700/80">C / C++</span>
                 <span class="px-2.5 py-1 rounded-md text-xs bg-slate-800/90 text-slate-200 border border-slate-700/80">Python</span>
                 <span class="px-2.5 py-1 rounded-md text-xs bg-slate-800/90 text-slate-200 border border-slate-700/80">Verilog / VHDL</span>
-                <span class="px-2.5 py-1 rounded-md text-xs bg-slate-800/90 text-slate-200 border border-slate-700/80">Firmware Security</span>
                 <span class="px-2.5 py-1 rounded-md text-xs bg-slate-800/90 text-slate-200 border border-slate-700/80">Microsoft Azure</span>
                 <span class="px-2.5 py-1 rounded-md text-xs bg-slate-800/90 text-slate-200 border border-slate-700/80">Databricks</span>
                 <span class="px-2.5 py-1 rounded-md text-xs bg-slate-800/90 text-slate-200 border border-slate-700/80">MATLAB</span>
@@ -373,25 +384,8 @@
               <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/25 flex items-center justify-center">
                 <i data-lucide="graduation-cap" class="w-5 h-5 text-amber-400"></i>
               </div>
-              <h3 class="text-base font-bold text-white">Education &amp; Experience</h3>
-              <ul class="space-y-2.5 text-xs text-slate-300">
-                <li class="flex items-start gap-2">
-                  <span class="w-1.5 h-1.5 rounded-full bg-sky-400 mt-1.5 shrink-0"></span>
-                  <span><strong class="text-white">Quantum Cyber Security Engineer</strong> — Keypair cryptography, software &amp; firmware security</span>
-                </li>
-                <li class="flex items-start gap-2">
-                  <span class="w-1.5 h-1.5 rounded-full bg-sky-400 mt-1.5 shrink-0"></span>
-                  <span><strong class="text-white">Senior Staff of Education, Elixirr</strong> (2024–2025) — Azure cloud maintenance, Python/C/C++</span>
-                </li>
-                <li class="flex items-start gap-2">
-                  <span class="w-1.5 h-1.5 rounded-full bg-amber-400 mt-1.5 shrink-0"></span>
-                  <span><strong class="text-white">B.S. Electrical Engineering</strong> — NYU Tandon School of Engineering (2017–2024)</span>
-                </li>
-                <li class="flex items-start gap-2">
-                  <span class="w-1.5 h-1.5 rounded-full bg-amber-400 mt-1.5 shrink-0"></span>
-                  <span><strong class="text-white">NYU Data Science Bootcamp</strong> Certificate (2023)</span>
-                </li>
-              </ul>
+              <h3 class="text-base font-bold text-white" data-i18n="edu_title">Education &amp; Experience</h3>
+              <ul id="edu-list" class="space-y-2.5 text-xs text-slate-300"></ul>
             </div>
           </div>
         </div>
@@ -399,16 +393,15 @@
     </section>
 
     <!-- Contact & Work Request Section -->
-    <section id="contact" class="py-16 lg:py-24 relative">
+    <section id="contact" class="py-16 lg:py-24 relative bg-surface/40">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid lg:grid-cols-12 gap-10 items-start">
-          <!-- Left Info Column -->
           <div class="lg:col-span-5 space-y-6">
             <div>
-              <p class="text-xs font-semibold uppercase tracking-widest text-sky-400 mb-2">Work Requests &amp; Commissions</p>
-              <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Let's build something extraordinary.</h2>
-              <p class="text-slate-400 mt-3 text-sm sm:text-base leading-relaxed">
-                Whether you need quantum-resilient software/firmware architecture or award-winning AI artwork, posters, and short films, submit a project brief to get started.
+              <p class="text-xs font-semibold uppercase tracking-widest text-sky-400 mb-2" data-i18n="contact_kicker">Work Requests &amp; Commissions</p>
+              <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight" data-i18n="contact_heading">Let's build something extraordinary.</h2>
+              <p class="text-slate-400 mt-3 text-sm sm:text-base leading-relaxed" data-i18n="contact_sub">
+                Whether you need quantum-resilient software/firmware, desktop or mobile apps, or award-winning AI artwork, posters, and short films, submit a project brief to get started.
               </p>
             </div>
 
@@ -419,11 +412,11 @@
                     <i data-lucide="mail" class="w-5 h-5 text-sky-400"></i>
                   </div>
                   <div class="min-w-0">
-                    <p class="text-xs text-slate-400">Direct Email</p>
+                    <p class="text-xs text-slate-400" data-i18n="contact_email_label">Direct Email</p>
                     <p class="text-sm font-semibold text-white truncate">max7564@gmail.com</p>
                   </div>
                 </div>
-                <button id="contact-copy-email" type="button"
+                <button id="contact-copy-email" type="button" data-i18n="btn_copy"
                         class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors shrink-0">
                   Copy
                 </button>
@@ -432,24 +425,23 @@
               <div class="border-t border-slate-800/80 pt-4 space-y-2.5 text-xs text-slate-300">
                 <div class="flex items-center gap-2.5">
                   <i data-lucide="map-pin" class="w-4 h-4 text-amber-400 shrink-0"></i>
-                  <span>Seoul Metropolitan Area, South Korea · Remote Worldwide</span>
+                  <span data-i18n="contact_loc">Seoul Metropolitan Area, South Korea · Remote Worldwide</span>
                 </div>
                 <div class="flex items-center gap-2.5">
                   <i data-lucide="languages" class="w-4 h-4 text-sky-400 shrink-0"></i>
-                  <span>Consultations &amp; deliverables in English &amp; Korean</span>
+                  <span data-i18n="contact_lang">Consultations &amp; deliverables in English &amp; Korean</span>
                 </div>
                 <div class="flex items-center gap-2.5">
                   <i data-lucide="clock" class="w-4 h-4 text-emerald-400 shrink-0"></i>
-                  <span>Typical response within 24–48 hours (KST)</span>
+                  <span data-i18n="contact_resp">Typical response within 24–48 hours (KST)</span>
                 </div>
               </div>
             </div>
 
-            <!-- Session Inquiries Log -->
             <div id="recent-inquiries-panel" class="hidden glass-card rounded-2xl p-5 space-y-3">
               <div class="flex items-center justify-between">
-                <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-300">Your Prepared Requests</h3>
-                <button id="clear-inquiries-btn" type="button" class="text-xs text-slate-400 hover:text-rose-300 transition-colors">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-300" data-i18n="recent_title">Your Prepared Requests</h3>
+                <button id="clear-inquiries-btn" type="button" data-i18n="recent_clear" class="text-xs text-slate-400 hover:text-rose-300 transition-colors">
                   Clear list
                 </button>
               </div>
@@ -457,41 +449,48 @@
             </div>
           </div>
 
-          <!-- Right Form Column -->
           <div class="lg:col-span-7">
             <div id="contact-form-card" class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
               <form id="work-request-form" novalidate class="space-y-5">
                 <div class="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label for="client-name" class="block text-xs font-semibold text-slate-300 mb-1.5">Your Name <span class="text-amber-400">*</span></label>
+                    <label for="client-name" class="block text-xs font-semibold text-slate-300 mb-1.5">
+                      <span data-i18n="form_name">Your Name</span> <span class="text-amber-400">*</span>
+                    </label>
                     <input id="client-name" name="name" type="text" required placeholder="Alex Rivera"
                            class="w-full rounded-xl bg-obsidian/90 border border-slate-700/90 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition-colors" />
-                    <p id="err-name" class="hidden text-xs text-rose-400 mt-1">Please enter your name.</p>
+                    <p id="err-name" class="hidden text-xs text-rose-400 mt-1" data-i18n="err_name">Please enter your name.</p>
                   </div>
                   <div>
-                    <label for="client-email" class="block text-xs font-semibold text-slate-300 mb-1.5">Email Address <span class="text-amber-400">*</span></label>
+                    <label for="client-email" class="block text-xs font-semibold text-slate-300 mb-1.5">
+                      <span data-i18n="form_email">Email Address</span> <span class="text-amber-400">*</span>
+                    </label>
                     <input id="client-email" name="email" type="email" required placeholder="alex@company.com"
                            class="w-full rounded-xl bg-obsidian/90 border border-slate-700/90 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition-colors" />
-                    <p id="err-email" class="hidden text-xs text-rose-400 mt-1">Please enter a valid email address.</p>
+                    <p id="err-email" class="hidden text-xs text-rose-400 mt-1" data-i18n="err_email">Please enter a valid email address.</p>
                   </div>
                 </div>
 
                 <div class="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label for="client-org" class="block text-xs font-semibold text-slate-300 mb-1.5">Organization / Studio <span class="text-slate-500 font-normal">(optional)</span></label>
+                    <label for="client-org" class="block text-xs font-semibold text-slate-300 mb-1.5">
+                      <span data-i18n="form_org">Organization / Studio</span> <span class="text-slate-500 font-normal" data-i18n="form_optional">(optional)</span>
+                    </label>
                     <input id="client-org" name="org" type="text" placeholder="Acme Labs / Independent"
                            class="w-full rounded-xl bg-obsidian/90 border border-slate-700/90 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition-colors" />
                   </div>
                   <div>
-                    <label for="service-type" class="block text-xs font-semibold text-slate-300 mb-1.5">Service Needed <span class="text-amber-400">*</span></label>
+                    <label for="service-type" class="block text-xs font-semibold text-slate-300 mb-1.5">
+                      <span data-i18n="form_service">Service Needed</span> <span class="text-amber-400">*</span>
+                    </label>
                     <select id="service-type" name="service"
                             class="w-full rounded-xl bg-obsidian/90 border border-slate-700/90 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition-colors">
                       <option value="Quantum Cyber Security — Software">Quantum Cyber Security — Software</option>
                       <option value="Quantum Cyber Security — Firmware">Quantum Cyber Security — Firmware</option>
-                      <option value="Security Architecture & Cloud Consulting">Security Architecture &amp; Cloud Consulting</option>
+                      <option value="Open-Source Desktop Application (Project Max)">Open-Source Desktop Application</option>
+                      <option value="Mobile App Development (iOS / Android)">Mobile App Development (iOS / Android)</option>
                       <option value="AI Artwork & Editorial Illustration">AI Artwork &amp; Editorial Illustration</option>
-                      <option value="Poster Design (Print & Campaign)">Poster Design (Print &amp; Campaign)</option>
-                      <option value="AI Short Film & Motion Direction">AI Short Film &amp; Motion Direction</option>
+                      <option value="Poster Design & AI Short Film">Poster Design &amp; AI Short Film</option>
                       <option value="Hybrid Engineering + Creative Project">Hybrid Engineering + Creative Project</option>
                     </select>
                   </div>
@@ -499,7 +498,7 @@
 
                 <div class="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label for="timeline" class="block text-xs font-semibold text-slate-300 mb-1.5">Target Timeline</label>
+                    <label for="timeline" class="block text-xs font-semibold text-slate-300 mb-1.5" data-i18n="form_timeline">Target Timeline</label>
                     <select id="timeline" name="timeline"
                             class="w-full rounded-xl bg-obsidian/90 border border-slate-700/90 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition-colors">
                       <option value="Urgent (1–2 weeks)">Urgent (1–2 weeks)</option>
@@ -509,7 +508,7 @@
                     </select>
                   </div>
                   <div>
-                    <label for="budget" class="block text-xs font-semibold text-slate-300 mb-1.5">Estimated Budget</label>
+                    <label for="budget" class="block text-xs font-semibold text-slate-300 mb-1.5" data-i18n="form_budget">Estimated Budget</label>
                     <select id="budget" name="budget"
                             class="w-full rounded-xl bg-obsidian/90 border border-slate-700/90 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition-colors">
                       <option value="Discuss Scope">Let's Discuss Scope</option>
@@ -523,26 +522,27 @@
 
                 <div>
                   <div class="flex items-center justify-between mb-1.5">
-                    <label for="project-brief" class="block text-xs font-semibold text-slate-300">Project Details &amp; Goals <span class="text-amber-400">*</span></label>
+                    <label for="project-brief" class="block text-xs font-semibold text-slate-300">
+                      <span data-i18n="form_brief">Project Details &amp; Goals</span> <span class="text-amber-400">*</span>
+                    </label>
                     <span id="brief-count" class="text-[11px] text-slate-500">0 / 1500</span>
                   </div>
                   <textarea id="project-brief" name="brief" rows="4" maxlength="1500" required
-                            placeholder="Share your technical requirements (target platform, firmware/crypto scope) or creative vision (format, resolution, visual mood, deliverables)..."
+                            placeholder="Share your technical requirements (software, firmware, desktop/mobile app) or creative vision (AI artwork, poster, short film)..."
                             class="w-full rounded-xl bg-obsidian/90 border border-slate-700/90 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition-colors resize-y"></textarea>
-                  <p id="err-brief" class="hidden text-xs text-rose-400 mt-1">Please share at least a short description of your project (15+ characters).</p>
+                  <p id="err-brief" class="hidden text-xs text-rose-400 mt-1" data-i18n="err_brief">Please share at least a short description of your project (15+ characters).</p>
                 </div>
 
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-                  <p class="text-xs text-slate-400">Generates a ready-to-send email brief addressed to <span class="text-slate-200">max7564@gmail.com</span>.</p>
+                  <p class="text-xs text-slate-400" data-i18n="form_hint">Generates a ready-to-send email brief addressed to max7564@gmail.com.</p>
                   <button type="submit"
                           class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-slate-950 bg-gradient-to-r from-sky-400 to-amber-400 hover:from-sky-300 hover:to-amber-300 transition-all shadow-lg shrink-0">
                     <i data-lucide="send" class="w-4 h-4"></i>
-                    <span>Prepare Work Request</span>
+                    <span data-i18n="form_submit">Prepare Work Request</span>
                   </button>
                 </div>
               </form>
 
-              <!-- Submission Confirmation Panel -->
               <div id="request-confirmation" class="hidden space-y-5">
                 <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-800">
                   <div class="flex items-start gap-3">
@@ -550,11 +550,11 @@
                       <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400"></i>
                     </div>
                     <div>
-                      <h3 class="text-lg font-bold text-white">Work Request Brief Ready</h3>
-                      <p class="text-xs text-slate-400 mt-0.5">Reference ID: <span id="confirm-ref" class="text-sky-300 font-mono font-semibold"></span></p>
+                      <h3 class="text-lg font-bold text-white" data-i18n="confirm_title">Work Request Brief Ready</h3>
+                      <p class="text-xs text-slate-400 mt-0.5"><span data-i18n="confirm_ref_label">Reference ID:</span> <span id="confirm-ref" class="text-sky-300 font-mono font-semibold"></span></p>
                     </div>
                   </div>
-                  <button id="new-request-btn" type="button"
+                  <button id="new-request-btn" type="button" data-i18n="confirm_new"
                           class="text-xs font-medium text-slate-400 hover:text-white px-3 py-1.5 rounded-lg border border-slate-700 hover:bg-slate-800 transition-colors">
                     New Request
                   </button>
@@ -566,12 +566,12 @@
                   <a id="confirm-mailto-link" href="mailto:max7564@gmail.com"
                      class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold text-slate-950 bg-gradient-to-r from-sky-400 to-amber-400 hover:from-sky-300 hover:to-amber-300 transition-all shadow-lg">
                     <i data-lucide="mail" class="w-4 h-4"></i>
-                    <span>Send via Email App</span>
+                    <span data-i18n="confirm_mailto">Send via Email App</span>
                   </a>
                   <button id="copy-brief-btn" type="button"
                           class="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors">
                     <i data-lucide="copy" class="w-4 h-4 text-sky-400"></i>
-                    <span>Copy Formatted Brief</span>
+                    <span data-i18n="confirm_copy">Copy Formatted Brief</span>
                   </button>
                 </div>
               </div>
@@ -585,15 +585,16 @@
   <!-- Footer -->
   <footer class="border-t border-slate-800/80 bg-obsidian py-8">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2">
         <span class="font-semibold text-slate-200">Max Kim (Donghyun Kim)</span>
         <span>·</span>
-        <span>Quantum Cyber Security Engineering &amp; AI Art Studio</span>
+        <span data-i18n="footer_sub">Quantum Cyber Security · Apps &amp; Open Source · AI Art Studio</span>
       </div>
       <div class="flex items-center gap-5">
-        <a href="#services" class="hover:text-white transition-colors">Services</a>
-        <a href="#awards" class="hover:text-white transition-colors">Awards</a>
-        <a href="#contact" class="hover:text-white transition-colors">Request Work</a>
+        <a href="#services" data-i18n="nav_services" class="hover:text-white transition-colors">Services</a>
+        <a href="#projects" data-i18n="nav_projects" class="hover:text-white transition-colors">Apps &amp; Open Source</a>
+        <a href="#awards" data-i18n="nav_awards" class="hover:text-white transition-colors">Awards</a>
+        <a href="#contact" data-i18n="nav_cta" class="hover:text-white transition-colors">Request Work</a>
       </div>
     </div>
   </footer>
@@ -619,7 +620,7 @@
         <p id="lightbox-desc" class="text-sm text-slate-300 leading-relaxed"></p>
         <button id="lightbox-inquire" type="button"
                 class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-950 bg-gradient-to-r from-sky-400 to-amber-400 hover:from-sky-300 hover:to-amber-300 shrink-0 transition-all">
-          <span>Commission Similar</span>
+          <span data-i18n="lightbox_cta">Commission Similar</span>
           <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
         </button>
       </div>
@@ -629,67 +630,550 @@
   <script>
     const EMAIL_ADDRESS = 'max7564@gmail.com';
     const STORAGE_KEY = 'max_kim_work_requests_v1';
+    const LANG_STORAGE_KEY = 'max_kim_lang_v1';
+
+    const I18N = {
+      en: {
+        nav_subtitle: 'Quantum Security · Apps · AI Art',
+        nav_services: 'Services',
+        nav_projects: 'Apps & Open Source',
+        nav_awards: 'Awards',
+        nav_showcase: 'AI Art',
+        nav_about: 'Background',
+        nav_cta: 'Request Work',
+        hero_badge_avail: 'Available for Consulting, App Dev & Commissions',
+        hero_badge_loc: 'Seoul · Remote Worldwide (EN / KR)',
+        hero_h1_1: 'Quantum Cyber Security',
+        hero_h1_2: 'Apps, Desktop Software &',
+        hero_h1_3: 'AI Art & Cinema.',
+        hero_desc: "I'm Max Kim (Donghyun Kim) — a Quantum Cyber Security Engineer (software & firmware), open-source desktop & mobile app developer (Project Max, Pocketlendor, Soso Diary, 약먹자), and award-winning AI artist & visual designer.",
+        hero_cta_primary: 'Start a Project Request',
+        hero_cta_secondary: 'View Apps & Projects',
+        stat_1_title: 'Grand Prize',
+        stat_1_sub: 'AICU Vol. 31 Cover Sprint',
+        stat_2_title: 'SW · FW · Apps',
+        stat_2_sub: 'Quantum, Desktop & Mobile',
+        stat_3_title: 'NYU EE',
+        stat_3_sub: 'Tandon Engineering · Patent',
+        hero_card_left: 'Engineering Precision',
+        hero_card_right: 'Editorial Artistry',
+        services_kicker: 'Services & Capabilities',
+        services_heading: 'Security, software & creative studio.',
+        services_sub: 'Commission quantum cybersecurity engineering, cross-platform desktop & mobile app development, or AI-driven artwork, posters, and short films.',
+        filter_all: 'All (6)',
+        filter_quantum: 'Quantum Security',
+        filter_apps: 'Apps & Desktop',
+        filter_creative: 'AI Art & Film',
+        btn_request_service: 'Request This Service',
+        projects_kicker: 'Product & Software Engineering',
+        projects_heading: 'Open-source desktop & mobile apps.',
+        projects_sub: 'End-to-end engineering from cross-platform open-source desktop tools (Project Max) to shipped iOS and Android applications.',
+        proj_filter_all: 'All Projects',
+        proj_filter_desktop: 'Desktop Open Source',
+        proj_filter_mobile: 'Mobile Apps',
+        btn_request_similar: 'Request Similar Build',
+        awards_kicker: 'Recognition & Credentials',
+        awards_heading: 'Awards, honors & patent.',
+        awards_sub: 'International AI art prizes, contest selections, published magazine cover art, and intellectual property milestones.',
+        award_filter_all: 'All',
+        award_filter_awards: 'Awards',
+        award_filter_cred: 'Patent & Engineering',
+        showcase_kicker: 'Selected Portfolio',
+        showcase_heading: 'Featured works & exhibitions.',
+        showcase_sub: 'Click any featured visual to inspect the full artwork and project notes.',
+        additional_works_title: 'Additional 2026 Creative & Film Works',
+        additional_works_sub: 'Posters · Short Films · Procedural Art',
+        about_kicker: 'About Max Kim',
+        about_heading: 'Electrical engineering rigor, full-stack & creative agility.',
+        about_p1: 'Trained in Electrical Engineering at New York University (Tandon School of Engineering) and experienced across cryptographic engineering, open-source desktop software, mobile apps, and generative media, I bridge hardware-level security with polished user experiences.',
+        about_p2: 'Fluent in English (C2) and Korean (C2), I collaborate smoothly with global engineering teams, research labs, publishers, and creative directors.',
+        stack_title: 'Engineering Stack',
+        edu_title: 'Education & Experience',
+        contact_kicker: 'Work Requests & Commissions',
+        contact_heading: "Let's build something extraordinary.",
+        contact_sub: 'Whether you need quantum-resilient software/firmware, desktop or mobile apps, or award-winning AI artwork, posters, and short films, submit a project brief to get started.',
+        contact_email_label: 'Direct Email',
+        btn_copy: 'Copy',
+        contact_loc: 'Seoul Metropolitan Area, South Korea · Remote Worldwide',
+        contact_lang: 'Consultations & deliverables in English & Korean',
+        contact_resp: 'Typical response within 24–48 hours (KST)',
+        recent_title: 'Your Prepared Requests',
+        recent_clear: 'Clear list',
+        form_name: 'Your Name',
+        form_email: 'Email Address',
+        form_org: 'Organization / Studio',
+        form_optional: '(optional)',
+        form_service: 'Service Needed',
+        form_timeline: 'Target Timeline',
+        form_budget: 'Estimated Budget',
+        form_brief: 'Project Details & Goals',
+        form_placeholder: 'Share your technical requirements (software, firmware, desktop/mobile app) or creative vision (AI artwork, poster, short film)...',
+        form_hint: 'Generates a ready-to-send email brief addressed to max7564@gmail.com.',
+        form_submit: 'Prepare Work Request',
+        err_name: 'Please enter your name.',
+        err_email: 'Please enter a valid email address.',
+        err_brief: 'Please share at least a short description of your project (15+ characters).',
+        confirm_title: 'Work Request Brief Ready',
+        confirm_ref_label: 'Reference ID:',
+        confirm_new: 'New Request',
+        confirm_mailto: 'Send via Email App',
+        confirm_copy: 'Copy Formatted Brief',
+        footer_sub: 'Quantum Cyber Security · Apps & Open Source · AI Art Studio',
+        lightbox_cta: 'Commission Similar',
+      },
+      ko: {
+        nav_subtitle: '양자보안 · 앱 개발 · AI 아트',
+        nav_services: '제공 서비스',
+        nav_projects: '앱 & 오픈소스',
+        nav_awards: '수상 & 특허',
+        nav_showcase: 'AI 작품',
+        nav_about: '경력 & 학력',
+        nav_cta: '작업 의뢰',
+        hero_badge_avail: '보안 컨설팅 · 앱 개발 · 아트 커미션 가능',
+        hero_badge_loc: '서울 · 글로벌 원격 협업 (한국어 / 영어)',
+        hero_h1_1: '양자 사이버 보안,',
+        hero_h1_2: '데스크톱·모바일 앱 개발 &',
+        hero_h1_3: 'AI 아트 · 영상 스튜디오.',
+        hero_desc: '김동현(Max Kim) — 소프트웨어·펌웨어 양자 사이버 보안 엔지니어이자, 오픈소스 데스크톱 앱(Project Max)과 모바일 앱(포켓렌더, 소소일기, 약먹자) 개발자, 그리고 국제 공모전 수상 AI 아티스트·디자이너입니다.',
+        hero_cta_primary: '작업 의뢰서 작성',
+        hero_cta_secondary: '앱 & 오픈소스 보기',
+        stat_1_title: '대상 (Grand Prize)',
+        stat_1_sub: 'AICU Vol. 31 커버 스프린트',
+        stat_2_title: 'SW · FW · 앱',
+        stat_2_sub: '양자보안 · 데스크톱 · 모바일',
+        stat_3_title: 'NYU 전기공학',
+        stat_3_sub: 'Tandon 공대 · 등록 특허 보유',
+        hero_card_left: '엔지니어링 정밀함',
+        hero_card_right: '에디토리얼 아트워크',
+        services_kicker: '전문 분야 & 서비스',
+        services_heading: '보안, 소프트웨어, 크리에이티브를 하나로.',
+        services_sub: '소프트웨어·펌웨어 양자 보안 설계부터 크로스플랫폼 데스크톱·모바일 앱 개발, AI 아트워크·포스터·단편 영상 제작까지 의뢰하실 수 있습니다.',
+        filter_all: '전체 (6)',
+        filter_quantum: '양자 보안',
+        filter_apps: '앱 & 데스크톱',
+        filter_creative: 'AI 아트 & 영상',
+        btn_request_service: '이 서비스 의뢰하기',
+        projects_kicker: '소프트웨어 & 앱 엔지니어링',
+        projects_heading: '오픈소스 데스크톱 & 모바일 앱.',
+        projects_sub: '크로스플랫폼 오픈소스 데스크톱 애플리케이션(Project Max)부터 실제 출시된 iOS·Android 모바일 앱까지 직접 설계하고 구현합니다.',
+        proj_filter_all: '전체 프로젝트',
+        proj_filter_desktop: '데스크톱 오픈소스',
+        proj_filter_mobile: '모바일 앱',
+        btn_request_similar: '유사 프로젝트 의뢰',
+        awards_kicker: '수상 경력 & 지식재산권',
+        awards_heading: '수상 내역, 선정 & 특허.',
+        awards_sub: '국제 AI 아트 공모전 대상·1위 수상, 매거진 표지 발행 및 등록 특허 경력입니다.',
+        award_filter_all: '전체',
+        award_filter_awards: '수상 & 공모전',
+        award_filter_cred: '특허 & 엔지니어링',
+        showcase_kicker: '주요 포트폴리오',
+        showcase_heading: '대표 작품 & 전시.',
+        showcase_sub: '작품을 클릭하면 고화질 미리보기와 상세 설명을 확인할 수 있습니다.',
+        additional_works_title: '2026 주요 AI 포스터 · 영상 · 절차적 아트',
+        additional_works_sub: '포스터 · 단편 애니메이션 · 절차적 그래픽',
+        about_kicker: '소개',
+        about_heading: '전기공학 기반의 보안 설계, 앱 개발과 시각적 스토리텔링.',
+        about_p1: '뉴욕대학교(NYU Tandon School of Engineering)에서 전기공학을 전공하고 암호학·보안 엔지니어링, 오픈소스 데스크톱 소프트웨어, iOS/Android 앱, 생성형 미디어를 아우르며 탄탄한 기술력과 완성도 높은 사용자 경험을 연결합니다.',
+        about_p2: '한국어(C2)와 영어(C2) 모두 원어민 수준으로 소통하며 글로벌 엔지니어링 팀, 연구소, 출판사 및 크리에이티브 디렉터와 원활히 협업합니다.',
+        stack_title: '기술 스택',
+        edu_title: '학력 & 주요 경력',
+        contact_kicker: '작업 의뢰 & 협업 문의',
+        contact_heading: '새로운 프로젝트를 함께 만들어 보세요.',
+        contact_sub: '양자 내성 소프트웨어/펌웨어 보안, 데스크톱·모바일 앱 개발, 또는 AI 아트워크·포스터·영상 제작이 필요하시다면 아래 양식으로 요청서를 작성해 주세요.',
+        contact_email_label: '직접 이메일',
+        btn_copy: '복사',
+        contact_loc: '대한민국 서울 · 전 세계 원격 협업 가능',
+        contact_lang: '한국어 & 영어 상담 및 결과물 제공',
+        contact_resp: '보통 24~48시간 이내 회신 (KST)',
+        recent_title: '작성된 의뢰서 기록',
+        recent_clear: '목록 비우기',
+        form_name: '성함',
+        form_email: '이메일 주소',
+        form_org: '소속 / 스튜디오',
+        form_optional: '(선택)',
+        form_service: '의뢰 분야',
+        form_timeline: '희망 일정',
+        form_budget: '예상 예산',
+        form_brief: '프로젝트 상세 내용 & 목표',
+        form_placeholder: '기술 요구사항(소프트웨어, 펌웨어, 데스크톱/모바일 앱) 또는 크리에이티브 방향(AI 아트, 포스터, 영상 규격 등)을 자유롭게 적어주세요...',
+        form_hint: 'max7564@gmail.com 으로 바로 보낼 수 있는 형식화된 의뢰서를 생성합니다.',
+        form_submit: '작업 의뢰서 생성하기',
+        err_name: '성함을 입력해 주세요.',
+        err_email: '올바른 이메일 주소를 입력해 주세요.',
+        err_brief: '프로젝트 내용을 15자 이상 간단히 작성해 주세요.',
+        confirm_title: '작업 의뢰서가 준비되었습니다',
+        confirm_ref_label: '접수 번호:',
+        confirm_new: '새 의뢰 작성',
+        confirm_mailto: '이메일 앱으로 보내기',
+        confirm_copy: '의뢰서 내용 복사',
+        footer_sub: '양자 사이버 보안 · 앱 & 오픈소스 · AI 아트 스튜디오',
+        lightbox_cta: '유사 스타일 의뢰하기',
+      },
+      ja: {
+        nav_subtitle: '量子セキュリティ · アプリ · AIアート',
+        nav_services: 'サービス',
+        nav_projects: 'アプリ & OSS',
+        nav_awards: '受賞歴',
+        nav_showcase: 'AI作品',
+        nav_about: '経歴',
+        nav_cta: '制作依頼',
+        hero_badge_avail: 'コンサルティング・アプリ開発・制作依頼受付中',
+        hero_badge_loc: 'ソウル · 世界中リモート対応 (EN / KR)',
+        hero_h1_1: '量子サイバーセキュリティ、',
+        hero_h1_2: 'アプリ・デスクトップ開発 &',
+        hero_h1_3: 'AIアート・映像制作。',
+        hero_desc: 'Max Kim（キム・ドンヒョン）— ソフトウェア・ファームウェアの量子サイバーセキュリティエンジニア、オープンソースデスクトップ（Project Max）およびモバイルアプリ（Pocketlendor、소소일기、약먹자）開発者、国際賞受賞AIアーティストです。',
+        hero_cta_primary: '制作・開発を依頼する',
+        hero_cta_secondary: 'アプリ・OSS実績を見る',
+        stat_1_title: 'グランプリ',
+        stat_1_sub: 'AICU Vol.31 カバーコンペ',
+        stat_2_title: 'SW · FW · App',
+        stat_2_sub: '量子暗号・デスクトップ・モバイル',
+        stat_3_title: 'NYU 電気工学',
+        stat_3_sub: 'Tandon工学部 · 特許保有',
+        hero_card_left: '工学的な精密さ',
+        hero_card_right: '表現力あるアート',
+        services_kicker: '提供サービス',
+        services_heading: 'セキュリティ、アプリ開発、クリエイティブを一貫対応。',
+        services_sub: '耐量子暗号ソフトウェア・ファームウェア設計、デスクトップ・モバイルアプリ開発、AIアート・ポスター・短編映像制作までご依頼いただけます。',
+        filter_all: 'すべて (6)',
+        filter_quantum: '量子セキュリティ',
+        filter_apps: 'アプリ & OSS',
+        filter_creative: 'AIアート & 映像',
+        btn_request_service: 'このサービスを依頼',
+        projects_kicker: 'プロダクト & ソフトウェア開発',
+        projects_heading: 'オープンソースデスクトップ & モバイルアプリ。',
+        projects_sub: 'クロスプラットフォームのオープンソースデスクトップアプリ（Project Max）から、公開中のiOS・Androidアプリまで手掛けています。',
+        proj_filter_all: 'すべて',
+        proj_filter_desktop: 'デスクトップOSS',
+        proj_filter_mobile: 'モバイルアプリ',
+        btn_request_similar: '類似開発を依頼',
+        awards_kicker: '受賞歴 & 実績',
+        awards_heading: '受賞・入選・登録特許。',
+        awards_sub: '国際AIアートコンテストでのグランプリ・1位受賞、雑誌表紙掲載、登録特許の実績です。',
+        award_filter_all: 'すべて',
+        award_filter_awards: '受賞・コンテスト',
+        award_filter_cred: '特許 & 技術実績',
+        showcase_kicker: 'ポートフォリオ',
+        showcase_heading: '代表作品 & 展示。',
+        showcase_sub: '作品をクリックすると拡大プレビューと詳細をご確認いただけます。',
+        additional_works_title: '2026年 制作ポスター・映像・プロシージャルアート',
+        additional_works_sub: 'ポスター · 短編アニメ · プロシージャル表現',
+        about_kicker: 'プロフィール',
+        about_heading: '電気工学の基盤と、アプリ開発・クリエイティブの融合。',
+        about_p1: 'ニューヨーク大学（NYU Tandon School of Engineering）電気工学部出身。暗号・セキュリティ工学、オープンソースデスクトップソフト、モバイルアプリ、生成メディアまで幅広く手掛けています。',
+        about_p2: '英語（C2）・韓国語（C2）に堪能で、世界中のエンジニアリングチームや出版社、クリエイティブディレクターと円滑に協業します。',
+        stack_title: '技術スタック',
+        edu_title: '学歴 & 主な経歴',
+        contact_kicker: 'お仕事のご依頼・ご相談',
+        contact_heading: '新しいプロジェクトを共に形にしましょう。',
+        contact_sub: '量子セキュリティ設計、デスクトップ・モバイルアプリ開発、AIアート・ポスター・映像制作のご相談は以下フォームよりお送りください。',
+        contact_email_label: '直通メール',
+        btn_copy: 'コピー',
+        contact_loc: '韓国・ソウル · 世界中リモート対応',
+        contact_lang: '英語・韓国語での打ち合わせに対応',
+        contact_resp: '通常24〜48時間以内に返信 (KST)',
+        recent_title: '作成済みの依頼メモ',
+        recent_clear: '履歴を消去',
+        form_name: 'お名前',
+        form_email: 'メールアドレス',
+        form_org: '会社名 / スタジオ',
+        form_optional: '(任意)',
+        form_service: 'ご依頼内容',
+        form_timeline: '希望スケジュール',
+        form_budget: 'ご予算目安',
+        form_brief: 'プロジェクト詳細・目的',
+        form_placeholder: '技術要件（ソフトウェア、ファームウェア、デスクトップ/モバイルアプリ）または制作イメージ（AIアート、ポスター、映像など）をご記入ください...',
+        form_hint: 'max7564@gmail.com 宛てにそのまま送信できる依頼要項を生成します。',
+        form_submit: '依頼書を作成する',
+        err_name: 'お名前をご入力ください。',
+        err_email: '有効なメールアドレスをご入力ください。',
+        err_brief: 'プロジェクト概要を15文字以上ご入力ください。',
+        confirm_title: '依頼書の準備が完了しました',
+        confirm_ref_label: '参照ID:',
+        confirm_new: '新規作成',
+        confirm_mailto: 'メールアプリで送信',
+        confirm_copy: '依頼文をコピー',
+        footer_sub: '量子サイバーセキュリティ · アプリ & OSS · AIアートスタジオ',
+        lightbox_cta: '類似作品を依頼する',
+      },
+      zh: {
+        nav_subtitle: '量子安全 · 应用开发 · AI艺术',
+        nav_services: '服务项目',
+        nav_projects: '应用与开源',
+        nav_awards: '奖项与专利',
+        nav_showcase: 'AI作品',
+        nav_about: '个人背景',
+        nav_cta: '提交需求',
+        hero_badge_avail: '开放技术咨询、应用开发与艺术委托',
+        hero_badge_loc: '首尔 · 全球远程协作 (英 / 韩)',
+        hero_h1_1: '量子网络安全、',
+        hero_h1_2: '桌面与移动应用开发 &',
+        hero_h1_3: 'AI 艺术与影像设计。',
+        hero_desc: '我是 Max Kim（金东贤）—— 专注于软件与固件安全的量子网络安全工程师、开源桌面软件（Project Max）与移动应用（Pocketlendor、소소일기、약먹자）开发者，以及国际获奖 AI 艺术家与视觉设计师。',
+        hero_cta_primary: '发起项目委托',
+        hero_cta_secondary: '查看应用与开源项目',
+        stat_1_title: '特等奖 (Grand Prize)',
+        stat_1_sub: 'AICU Vol.31 封面大赛',
+        stat_2_title: '软件 · 固件 · 应用',
+        stat_2_sub: '量子安全 · 桌面 · 移动端',
+        stat_3_title: 'NYU 电子工程',
+        stat_3_sub: 'Tandon 工学院 · 持有专利',
+        hero_card_left: '工程级严谨',
+        hero_card_right: '艺术级表现力',
+        services_kicker: '核心服务与能力',
+        services_heading: '安全工程、应用研发与创意视觉工作室。',
+        services_sub: '承接抗量子密码软件与固件安全工程、跨平台桌面及移动应用开发，以及 AI 艺术插画、海报与短片制作。',
+        filter_all: '全部 (6)',
+        filter_quantum: '量子安全',
+        filter_apps: '应用与桌面',
+        filter_creative: 'AI 艺术与影片',
+        btn_request_service: '委托此服务',
+        projects_kicker: '产品与软件工程',
+        projects_heading: '开源桌面软件与移动应用。',
+        projects_sub: '从跨平台开源桌面应用（Project Max）到已上线的 iOS 与 Android 移动应用，独立完成架构设计与发布。',
+        proj_filter_all: '全部项目',
+        proj_filter_desktop: '开源桌面应用',
+        proj_filter_mobile: '移动应用',
+        btn_request_similar: '委托类似开发',
+        awards_kicker: '荣誉奖项与资质',
+        awards_heading: '奖项、入选与专利。',
+        awards_sub: '国际 AI 艺术大赛特等奖与第一名、杂志封面发表及注册发明专利记录。',
+        award_filter_all: '全部',
+        award_filter_awards: '奖项与竞赛',
+        award_filter_cred: '专利与工程',
+        showcase_kicker: '精选作品集',
+        showcase_heading: '代表作品与展览。',
+        showcase_sub: '点击任意视觉作品即可查看大图预览与创作说明。',
+        additional_works_title: '2026 其他 AI 海报、短片与程序化艺术',
+        additional_works_sub: '海报 · 短片动画 · 程序化生成艺术',
+        about_kicker: '关于 Max Kim',
+        about_heading: '电子工程功底、全栈研发与创意视觉的结合。',
+        about_p1: '毕业于纽约大学（NYU Tandon 工学院）电子工程专业，深耕密码安全工程、开源桌面软件、移动应用及生成式媒体，将底层安全架构与精致用户体验融为一体。',
+        about_p2: '精通英语（C2）与韩语（C2），可与全球工程团队、研究机构、出版方及创意总监高效协作。',
+        stack_title: '技术栈',
+        edu_title: '教育与工作经历',
+        contact_kicker: '项目委托与合作',
+        contact_heading: '让我们共同打造卓越作品。',
+        contact_sub: '无论是量子安全软件/固件架构、桌面或移动应用开发，还是获奖级 AI 艺术、海报与短片制作，欢迎提交您的项目需求。',
+        contact_email_label: '直连邮箱',
+        btn_copy: '复制',
+        contact_loc: '韩国首尔 · 面向全球远程合作',
+        contact_lang: '支持英语与韩语沟通及交付',
+        contact_resp: '通常在 24–48 小时内回复 (KST)',
+        recent_title: '已生成的委托记录',
+        recent_clear: '清空列表',
+        form_name: '您的姓名',
+        form_email: '电子邮箱',
+        form_org: '机构 / 工作室',
+        form_optional: '（选填）',
+        form_service: '所需服务',
+        form_timeline: '预期周期',
+        form_budget: '预算范围',
+        form_brief: '项目详情与目标',
+        form_placeholder: '请简述您的技术需求（软件、固件、桌面/移动应用）或创意方向（AI 艺术、海报、影片规格等）...',
+        form_hint: '将自动生成格式化的项目委托书，可直接发送至 max7564@gmail.com。',
+        form_submit: '生成项目委托书',
+        err_name: '请输入您的姓名。',
+        err_email: '请输入有效的电子邮箱地址。',
+        err_brief: '请至少输入 15 个字符的项目描述。',
+        confirm_title: '项目委托书已就绪',
+        confirm_ref_label: '参考编号:',
+        confirm_new: '新建委托',
+        confirm_mailto: '通过邮件客户端发送',
+        confirm_copy: '复制完整委托书',
+        footer_sub: '量子网络安全 · 应用与开源 · AI 艺术工作室',
+        lightbox_cta: '委托类似风格',
+      },
+    };
 
     const SERVICES = [
       {
         id: 'pqc-software',
         discipline: 'quantum',
-        badge: 'Software Engineering',
-        title: 'Quantum Cyber Security — Software',
         selectValue: 'Quantum Cyber Security — Software',
         icon: 'shield-alert',
-        description: 'Post-quantum and keypair cryptographic design, protocol implementation, and security hardening across Python, C, and C++ applications.',
-        deliverables: ['Keypair & PQC Integration', 'C/C++ & Python Security Modules', 'Cryptographic Code Review'],
+        badge: { en: 'Software Security', ko: '소프트웨어 보안', ja: 'ソフトウェアセキュリティ', zh: '软件安全' },
+        title: { en: 'Quantum Cyber Security — Software', ko: '양자 사이버 보안 — 소프트웨어', ja: '量子サイバーセキュリティ — ソフトウェア', zh: '量子网络安全 — 软件工程' },
+        description: {
+          en: 'Post-quantum and keypair cryptographic design, protocol implementation, and security hardening across Python, C, and C++ applications.',
+          ko: 'Python, C, C++ 환경에서의 양자 내성 및 키페어 암호 설계, 프로토콜 구현 및 소프트웨어 보안 강화를 제공합니다.',
+          ja: 'Python、C、C++環境における耐量子暗号・鍵ペア暗号設計、プロトコル実装、セキュリティ強化を提供します。',
+          zh: '提供基于 Python、C、C++ 的后量子与密钥对密码设计、协议实现及应用层安全加固。',
+        },
+        deliverables: {
+          en: ['Keypair & PQC Integration', 'C/C++ & Python Security Modules', 'Cryptographic Code Review'],
+          ko: ['키페어 & 양자내성암호(PQC) 통합', 'C/C++ · Python 보안 모듈 개발', '암호화 코드 및 아키텍처 리뷰'],
+          ja: ['鍵ペア・PQC統合設計', 'C/C++・Pythonセキュリティモジュール', '暗号コードレビュー'],
+          zh: ['密钥对与 PQC 集成', 'C/C++ 与 Python 安全模块', '密码代码安全审计'],
+        },
       },
       {
         id: 'pqc-firmware',
         discipline: 'quantum',
-        badge: 'Firmware & Hardware',
-        title: 'Quantum Cyber Security — Firmware',
         selectValue: 'Quantum Cyber Security — Firmware',
         icon: 'cpu',
-        description: 'Embedded and hardware-aware firmware security engineering grounded in Electrical Engineering, Verilog/VHDL, and dedicated lab verification.',
-        deliverables: ['Embedded Firmware Hardening', 'Verilog / VHDL Security Logic', 'Hardware-in-the-Loop Testing'],
+        badge: { en: 'Firmware & Hardware', ko: '펌웨어 & 하드웨어', ja: 'ファームウェア', zh: '固件与硬件' },
+        title: { en: 'Quantum Cyber Security — Firmware', ko: '양자 사이버 보안 — 펌웨어', ja: '量子サイバーセキュリティ — ファームウェア', zh: '量子网络安全 — 固件工程' },
+        description: {
+          en: 'Embedded and hardware-aware firmware security grounded in Electrical Engineering, Verilog/VHDL, and dedicated lab verification.',
+          ko: '전기공학 기반의 임베디드·하드웨어 펌웨어 보안 설계, Verilog/VHDL 로직 및 전용 실험실 검증을 수행합니다.',
+          ja: '電気工学に基づく組み込みファームウェアのセキュリティ設計、Verilog/VHDLロジック、実機検証を行います。',
+          zh: '依托电子工程与 Verilog/VHDL 功底，提供嵌入式固件安全加固与硬件实验验证。',
+        },
+        deliverables: {
+          en: ['Embedded Firmware Hardening', 'Verilog / VHDL Security Logic', 'Hardware-in-the-Loop Testing'],
+          ko: ['임베디드 펌웨어 보안 강화', 'Verilog / VHDL 보안 로직 설계', '하드웨어 연동(HIL) 검증'],
+          ja: ['組み込みファームウェア強化', 'Verilog / VHDL セキュリティロジック', '実機ラボ検証'],
+          zh: ['嵌入式固件安全加固', 'Verilog / VHDL 安全逻辑', '硬件在环实验室测试'],
+        },
       },
       {
-        id: 'security-arch',
-        discipline: 'quantum',
-        badge: 'Architecture & Cloud',
-        title: 'Quantum-Resilient Architecture',
-        selectValue: 'Security Architecture & Cloud Consulting',
-        icon: 'lock',
-        description: 'End-to-end threat modeling, quantum-migration roadmaps, and Microsoft Azure cloud security maintenance for technical teams.',
-        deliverables: ['PQC Migration Strategy', 'Microsoft Azure Maintenance', 'Threat & Risk Assessment'],
+        id: 'desktop-oss',
+        discipline: 'apps',
+        selectValue: 'Open-Source Desktop Application (Project Max)',
+        icon: 'monitor',
+        badge: { en: 'Open-Source Desktop', ko: '오픈소스 데스크톱', ja: 'オープンソースDesktop', zh: '开源桌面应用' },
+        title: { en: 'Open-Source Desktop Applications', ko: '오픈소스 데스크톱 앱 개발 (Project Max)', ja: 'オープンソースデスクトップアプリ', zh: '开源桌面应用开发 (Project Max)' },
+        description: {
+          en: 'Cross-platform desktop engineering (Windows & Linux) with modular architecture, automated CI builds, and maintainable open-source codebases.',
+          ko: 'Windows 및 Linux 크로스플랫폼 데스크톱 애플리케이션 아키텍처 설계, 자동화 CI 빌드 및 오픈소스 코드베이스를 구축합니다.',
+          ja: 'Windows・Linux対応のクロスプラットフォームデスクトップアプリ設計、CI自動ビルド、保守性の高いOSS開発を行います。',
+          zh: '跨平台桌面应用（Windows & Linux）架构设计、自动化 CI 构建及高可维护开源代码库开发。',
+        },
+        deliverables: {
+          en: ['Windows & Linux Desktop Builds', 'Automated CI & Core Test Suites', 'Modular Open-Source Architecture'],
+          ko: ['Windows & Linux 데스크톱 빌드', '자동화 CI 및 코어 테스트 구축', '모듈형 오픈소스 아키텍처'],
+          ja: ['Windows・Linux ビルド対応', 'CI・コアテスト自動化', 'モジュラーOSS設計'],
+          zh: ['Windows & Linux 桌面端构建', '自动化 CI 与核心测试集', '模块化开源架构'],
+        },
+      },
+      {
+        id: 'mobile-apps',
+        discipline: 'apps',
+        selectValue: 'Mobile App Development (iOS / Android)',
+        icon: 'smartphone',
+        badge: { en: 'iOS & Android', ko: 'iOS & Android 앱', ja: 'iOS & Android', zh: 'iOS & Android' },
+        title: { en: 'Mobile App Development', ko: '모바일 앱 개발 (iOS · Android)', ja: 'モバイルアプリ開発 (iOS / Android)', zh: '移动应用开发 (iOS / Android)' },
+        description: {
+          en: 'Full-cycle mobile product development from UI/UX to App Store & Google Play release—proven across Pocketlendor, Soso Diary, and 약먹자.',
+          ko: '포켓렌더, 소소일기, 약먹자 등 실제 출시 경험을 바탕으로 UI/UX 설계부터 App Store·Google Play 배포까지 전 과정을 지원합니다.',
+          ja: 'Pocketlendor、소소일기、약먹자等の公開実績を活かし、UI/UX設計からApp Store・Google Play公開まで一貫対応します。',
+          zh: '具备 Pocketlendor、소소일기、약먹자 等上架经验，提供从 UI/UX 到 App Store 与 Google Play 发布的完整交付。',
+        },
+        deliverables: {
+          en: ['Native iOS & Android Builds', 'App Store / Play Store Deployment', 'Multiplayer & Local-First Sync'],
+          ko: ['네이티브 iOS & Android 앱 구현', 'App Store · Google Play 출시 파이프라인', '실시간 멀티플레이 & 로컬 동기화'],
+          ja: ['ネイティブ iOS / Android 開発', 'ストア申請・リリース自動化', 'マルチプレイ・データ同期'],
+          zh: ['原生 iOS & Android 开发', 'App Store / Google Play 上架', '联机对战与本地优先同步'],
+        },
       },
       {
         id: 'ai-artwork',
         discipline: 'creative',
-        badge: 'Editorial & Fine Art',
-        title: 'AI Artwork & Cover Illustration',
         selectValue: 'AI Artwork & Editorial Illustration',
         icon: 'sparkles',
-        description: 'Award-winning generative and procedural digital artwork tailored for magazine covers, books, exhibitions, and brand worlds.',
-        deliverables: ['Magazine & Book Cover Art', 'High-Res Gallery Prints', 'Procedural & AI Hybrid Art'],
+        badge: { en: 'Editorial & Fine Art', ko: '에디토리얼 & 파인아트', ja: 'エディトリアル・アート', zh: '插画与艺术指导' },
+        title: { en: 'AI Artwork & Cover Illustration', ko: 'AI 아트워크 & 커버 일러스트', ja: 'AIアート・表紙イラスト制作', zh: 'AI 艺术与封面插画' },
+        description: {
+          en: 'Award-winning generative and procedural digital artwork tailored for magazine covers, books, exhibitions, and brand worlds.',
+          ko: '매거진 커버, 도서 표지, 전시 및 브랜드 비주얼을 위한 국제 공모전 수상 수준의 생성형·절차적 아트워크를 제작합니다.',
+          ja: '雑誌表紙、書籍カバー、展示、ブランドビジュアル向けの受賞クオリティな生成・プロシージャルアートを制作します。',
+          zh: '为杂志封面、书籍装帧、展览与品牌世界观打造获奖级生成式与程序化数字艺术作品。',
+        },
+        deliverables: {
+          en: ['Magazine & Book Cover Art', 'High-Res Gallery Prints', 'Procedural & AI Hybrid Art'],
+          ko: ['매거진·도서 커버 아트워크', '고해상도 전시·인쇄용 마스터', '절차적 그래픽 & AI 하이브리드'],
+          ja: ['雑誌・書籍カバーアート', '高解像度展示用プリントデータ', 'プロシージャル×AI表現'],
+          zh: ['杂志与书籍封面艺术', '高分辨率画廊级输出', '程序化与 AI 混合创作'],
+        },
       },
       {
-        id: 'poster-design',
+        id: 'poster-film',
         discipline: 'creative',
-        badge: 'Print & Campaign',
-        title: 'Campaign & Exhibition Posters',
-        selectValue: 'Poster Design (Print & Campaign)',
-        icon: 'image',
-        description: 'Print-ready A2 / 300 dpi posters combining editorial composition, conceptual storytelling, and refined typography for events and campaigns.',
-        deliverables: ['300 dpi Print-Ready Masters', 'Cultural & Concept Posters', 'Campaign Key Visuals'],
-      },
-      {
-        id: 'ai-film',
-        discipline: 'creative',
-        badge: 'Motion & Cinema',
-        title: 'AI Movies & Animated Shorts',
-        selectValue: 'AI Short Film & Motion Direction',
+        selectValue: 'Poster Design & AI Short Film',
         icon: 'film',
-        description: 'Concept-to-screen direction for AI-assisted movies, procedural animations, and visual teasers with cohesive narrative pacing.',
-        deliverables: ['Short Film Direction', 'Procedural Motion & Storyboards', 'Trailer & Visual Concepts'],
+        badge: { en: 'Posters & Cinema', ko: '포스터 & AI 영상', ja: 'ポスター & 映像制作', zh: '海报与 AI 短片' },
+        title: { en: 'Posters & AI Short Films', ko: '캠페인 포스터 & AI 단편 영상', ja: 'ポスターデザイン & AI短編映像', zh: '宣传海报与 AI 短片制作' },
+        description: {
+          en: 'Print-ready 300 dpi editorial posters and concept-to-screen AI short films with cohesive visual direction and pacing.',
+          ko: '300 dpi 인쇄 규격의 에디토리얼 포스터와 콘셉트 기획부터 렌더링까지 완성하는 AI·절차적 단편 영상을 제작합니다.',
+          ja: '300dpi印刷対応のポスターデザインと、企画から映像化まで一貫制作するAI・プロシージャル短編映画を提供します。',
+          zh: '制作 300 dpi 印刷级创意海报，以及从概念脚本到成片输出的 AI 短片与动态影像。',
+        },
+        deliverables: {
+          en: ['300 dpi Print-Ready Posters', 'AI & Procedural Short Films', 'Storyboards & Visual Direction'],
+          ko: ['300 dpi 인쇄용 포스터 마스터', 'AI & 절차적 단편 영화 연출', '스토리보드 & 비주얼 디렉팅'],
+          ja: ['300dpi 印刷用ポスターデータ', 'AI・プロシージャル短編映像', '絵コンテ・ビジュアル演出'],
+          zh: ['300 dpi 印刷级海报源文件', 'AI 与程序化短片导演', '分镜与视觉方向设计'],
+        },
+      },
+    ];
+
+    const PROJECTS = [
+      {
+        id: 'project-max',
+        category: 'desktop',
+        badge: { en: 'Open-Source Desktop', ko: '오픈소스 데스크톱', ja: 'オープンソースDesktop', zh: '开源桌面应用' },
+        platform: 'Windows · Linux · GitHub (projectmax-org)',
+        title: 'Project Max (project_01)',
+        description: {
+          en: 'Open-source cross-platform desktop application initiative built under projectmax-org, featuring modular core architecture, Linux test suites, and automated Windows/Linux CI pipelines.',
+          ko: 'projectmax-org에서 개발 중인 크로스플랫폼 오픈소스 데스크톱 애플리케이션 프로젝트입니다. 모듈형 코어 아키텍처와 Linux 코어 테스트, Windows/Linux 자동화 빌드 파이프라인을 갖추고 있습니다.',
+          ja: 'projectmax-org として展開するクロスプラットフォームのオープンソースデスクトップアプリ開発プロジェクト。モジュラー設計、Linuxコアテスト、Windows/Linux CIビルドを備えています。',
+          zh: '在 projectmax-org 下主导的开源跨平台桌面应用项目，具备模块化核心架构、Linux 核心测试套件及 Windows/Linux 自动化 CI 流水线。',
+        },
+        tags: ['Open Source', 'Windows & Linux', 'Desktop App', 'CI / Core Tests'],
+        serviceTarget: 'Open-Source Desktop Application (Project Max)',
+        accent: 'sky',
+      },
+      {
+        id: 'pocketlendor',
+        category: 'mobile',
+        badge: { en: 'Mobile Game · iOS & Android', ko: '모바일 전략 게임 · iOS/Android', ja: 'モバイルゲーム · iOS/Android', zh: '移动策略游戏 · iOS/Android' },
+        platform: 'iOS App Store · Google Play Closed Beta',
+        title: 'Pocketlendor (포켓렌더)',
+        description: {
+          en: '2–4 player strategy card & board game for iOS and Android. Players join 6-digit room codes with friends, collect cards, and evolve creatures with full Korean & English support.',
+          ko: '2~4인이 6자리 초대 코드로 모여 카드를 수집하고 캐릭터를 진화시키는 전략 보드게임 앱입니다. iOS App Store 출시 및 Android 베타 테스트를 진행했으며 한국어·영어를 지원합니다.',
+          ja: '6桁のルームコードで2〜4人が対戦できる戦略カード・ボードゲームアプリ。カード収集とキャラクター進化を備え、iOS配信およびAndroidテストを実施（日・韓・英対応）。',
+          zh: '支持 2–4 人通过 6 位房间码联机的策略卡牌桌游移动应用，融合卡牌收集与生物进化玩法，已上架 iOS App Store 并开展 Android 测试（支持韩/英双语）。',
+        },
+        tags: ['iOS & Android', 'Multiplayer (6-Digit Room)', 'Game Design', 'EN / KR'],
+        serviceTarget: 'Mobile App Development (iOS / Android)',
+        accent: 'emerald',
+      },
+      {
+        id: 'soso-diary',
+        category: 'mobile',
+        badge: { en: 'iOS App · App Store', ko: 'iOS 앱 · App Store 출시', ja: 'iOSアプリ · App Store配信中', zh: 'iOS 应用 · App Store 已上架' },
+        platform: 'iOS App Store (id6839028187)',
+        title: '소소일기 (Soso Diary)',
+        description: {
+          en: 'Minimalist iOS daily journal app where users pick any date on the calendar to record one thoughtful entry paired with five expressive mood icons. Invited to showcase on Mango Market.',
+          ko: '달력에서 날짜를 골라 하루 한 편의 기록과 다섯 가지 표정으로 감정을 남기는 iOS 일기 앱입니다. 1인 개발자 서비스 플랫폼 ‘검은망고’ 공식 입점 초대를 받았습니다.',
+          ja: 'カレンダーから日付を選び、1日1篇の日記と5種類の表情アイコンで記録を残せるiOS日記アプリ。韓国のインディー開発者プラットフォーム「Mango Market」へ公式招待されました。',
+          zh: '极简风格的 iOS 每日心情日记应用，可在日历中点选日期记录每日一篇随笔与五种表情状态，获独立开发者平台 Mango Market 官方入驻邀请。',
+        },
+        tags: ['iOS Native', 'Calendar Journal', 'Mood Tracking', 'App Store'],
+        serviceTarget: 'Mobile App Development (iOS / Android)',
+        accent: 'emerald',
+      },
+      {
+        id: 'yakmeokja',
+        category: 'mobile',
+        badge: { en: 'iOS Health App', ko: 'iOS 헬스케어 앱', ja: 'iOS ヘルスケアアプリ', zh: 'iOS 健康管理应用' },
+        platform: 'iOS (max7564/chaenggimpyo)',
+        title: '약먹자 (Take Your Meds / 챙김표)',
+        description: {
+          en: 'Native iOS medication reminder and daily routine tracker designed for effortless adherence, featuring clean check-off workflows, App Store release automation, and subscription support.',
+          ko: '복약 시간 알림과 일일 건강 루틴 체크를 간편하게 관리할 수 있도록 설계한 네이티브 iOS 앱입니다. 직관적인 복용 체크 UI와 App Store 배포·구독 리뷰 파이프라인을 구축했습니다.',
+          ja: '毎日の服薬リマインドと健康習慣を手軽に管理できるネイティブiOSアプリ。直感的なチェックUIとApp Storeリリース・サブスクリプション管理に対応しています。',
+          zh: '专注用药提醒与每日健康打卡的原生 iOS 应用，提供简洁的服药确认流程、订阅管理及自动化 App Store 发布流水线。',
+        },
+        tags: ['iOS Native', 'Health & Reminders', 'Subscription Ready', 'CI Release'],
+        serviceTarget: 'Mobile App Development (iOS / Android)',
+        accent: 'emerald',
       },
     ];
 
@@ -697,57 +1181,82 @@
       {
         id: 'aicu-grand',
         category: 'award',
-        tier: 'Grand Prize',
+        accent: 'amber',
         date: 'Dec 2026',
-        title: 'AICU Magazine Vol. 31 Cover Sprint (C2611)',
+        tier: { en: 'Grand Prize', ko: '대상 (Grand Prize)', ja: 'グランプリ', zh: '特等奖 (Grand Prize)' },
+        title: { en: 'AICU Magazine Vol. 31 Cover Sprint (C2611)', ko: 'AICU Magazine Vol. 31 커버 스프린트 (C2611)', ja: 'AICU Magazine Vol.31 カバースプリント (C2611)', zh: 'AICU Magazine Vol.31 封面设计大赛 (C2611)' },
         org: 'AICU Japan',
         work: '“Six Lights, One Star”',
-        detail: 'Awarded Grand Prize and published as the front cover artwork for AICU Magazine Vol. 31: “2026 Year in Review” (Kindle & Paperback).',
-        accent: 'amber',
+        detail: {
+          en: 'Awarded Grand Prize and published as the front cover artwork for AICU Magazine Vol. 31: “2026 Year in Review” (Kindle & Paperback).',
+          ko: 'AICU Magazine Vol. 31 “2026 Year in Review” (Kindle 및 페이퍼백) 대상 수상작으로 선정되어 공식 앞표지 아트워크로 발행되었습니다.',
+          ja: 'AICU Magazine Vol.31「2026 Year in Review」（Kindle・ペーパーバック版）のグランプリを受賞し、公式表紙アートとして掲載されました。',
+          zh: '荣获特等奖，作品作为《AICU Magazine Vol.31: 2026 Year in Review》（Kindle 与平装版）官方封面正式出版。',
+        },
       },
       {
         id: 'magicshot-1st',
         category: 'award',
-        tier: '1st Place Winner',
-        date: 'Nov 2026',
-        title: 'MagicShot Ultimate Thanksgiving Feast Challenge',
-        org: 'MagicShot AI (@maxcloudstudio)',
-        work: '1st Place Winning Entry',
-        detail: 'Selected as the 1st Place Winner out of international creative AI entries, awarded top challenge honors and prize credits.',
         accent: 'amber',
+        date: 'Nov 2026',
+        tier: { en: '1st Place Winner', ko: '1위 수상 (1st Place)', ja: '第1位受賞', zh: '第一名 (1st Place)' },
+        title: { en: 'MagicShot Ultimate Thanksgiving Feast Challenge', ko: 'MagicShot Ultimate Thanksgiving Feast 챌린지', ja: 'MagicShot Ultimate Thanksgiving Feast チャレンジ', zh: 'MagicShot 感恩节主题创意挑战赛' },
+        org: 'MagicShot AI (@maxcloudstudio)',
+        work: { en: '1st Place Winning Entry', ko: '1위 수상작', ja: '第1位受賞作品', zh: '冠军获奖作品' },
+        detail: {
+          en: 'Selected as the 1st Place Winner out of international creative AI entries, awarded top challenge honors and prize credits.',
+          ko: '글로벌 AI 크리에이티브 챌린지에서 1위(1st Place Winner)로 선정되어 최고상과 부상 크레딧을 수상했습니다.',
+          ja: '国際的なAIクリエイティブチャレンジにおいて第1位に選出され、最優秀賞とプライズクレジットを獲得しました。',
+          zh: '在国际 AI 创意挑战赛中斩获第一名，赢得最高荣誉及奖金积分奖励。',
+        },
       },
       {
         id: 'aicu-hm',
         category: 'award',
-        tier: 'Honorable Mention',
+        accent: 'amber',
         date: 'Dec 2026',
-        title: 'AICU Magazine Vol. 31 Cover Sprint (C2611)',
+        tier: { en: 'Honorable Mention', ko: '가작 / 입선 (Honorable Mention)', ja: '佳作 (Honorable Mention)', zh: '荣誉提名 (Honorable Mention)' },
+        title: { en: 'AICU Magazine Vol. 31 Cover Sprint (C2611)', ko: 'AICU Magazine Vol. 31 커버 스프린트 (C2611)', ja: 'AICU Magazine Vol.31 カバースプリント (C2611)', zh: 'AICU Magazine Vol.31 封面设计大赛 (C2611)' },
         org: 'AICU Japan',
         work: '“Saki’s Museum of Memories”',
-        detail: 'Recognized with an Honorable Mention and featured on the back cover of the AICU Magazine Vol. 31 paperback edition.',
-        accent: 'amber',
+        detail: {
+          en: 'Recognized with an Honorable Mention and featured on the back cover of the AICU Magazine Vol. 31 paperback edition.',
+          ko: 'Honorable Mention 수상과 함께 AICU Magazine Vol. 31 페이퍼백 뒷표지 아트워크로 수록되었습니다.',
+          ja: 'Honorable Mention を受賞し、AICU Magazine Vol.31 ペーパーバック版の裏表紙アートとして掲載されました。',
+          zh: '荣获荣誉提名，并作为《AICU Magazine Vol.31》平装版封底艺术作品收录出版。',
+        },
       },
       {
         id: 'ai-creation-2026',
         category: 'award',
-        tier: '1st Round Pass',
-        date: '2026',
-        title: '2nd AI Creation Contest (제2회 AI 창조공모대전)',
-        org: 'AI Creation Contest 2026',
-        work: '1st Round Selection (1차 합격)',
-        detail: 'Passed the 1st-round screening of the 2026 2nd AI Creation Contest (concluded at 1st-round pass without entering the paid 2nd-round judging stage).',
         accent: 'amber',
+        date: '2026',
+        tier: { en: '1st Round Pass', ko: '1차 합격 (1st Round Pass)', ja: '1次審査合格', zh: '初赛晋级 (1st Round Pass)' },
+        title: { en: '2nd AI Creation Contest (제2회 AI 창조공모대전)', ko: '2026 제2회 AI 창조공모대전', ja: '2026 第2回 AI創造公募大戦', zh: '2026 第二届 AI 创造公开赛' },
+        org: 'AI Creation Contest 2026',
+        work: { en: '1st Round Selection (1차 합격)', ko: '1차 심사 합격 (유료 2차 미접수)', ja: '1次審査通過（有料の2次審査は辞退）', zh: '通过初赛评选（未参加付费复赛）' },
+        detail: {
+          en: 'Passed the 1st-round screening of the 2026 2nd AI Creation Contest (concluded at 1st-round pass without entering the paid 2nd-round judging stage).',
+          ko: '2026 제2회 AI 창조공모대전 1차 심사에 합격하였으며, 별도 접수비용이 필요한 2차 심사는 진행하지 않고 1차 합격으로 마무리했습니다.',
+          ja: '2026年第2回AI創造公募大戦の1次審査に合格。追加の応募費用が必要な2次審査には進まず、1次合格にて完了しました。',
+          zh: '通过 2026 第二届 AI 创造公开赛初赛评审（未缴纳付费复赛报名费，于初赛阶段结项）。',
+        },
       },
       {
         id: 'patent-2014',
         category: 'credential',
-        tier: 'Registered Patent',
-        date: 'Sep 2014',
-        title: 'Employee Corporate Card Management System',
-        org: 'Intellectual Property',
-        work: 'Systems & Software Invention',
-        detail: 'Registered patent demonstrating early systems architecture and technical invention alongside Electrical Engineering training at NYU Tandon.',
         accent: 'sky',
+        date: 'Sep 2014',
+        tier: { en: 'Registered Patent', ko: '등록 특허', ja: '登録特許', zh: '注册专利' },
+        title: { en: 'Employee Corporate Card Management System', ko: '직원 법인카드 관리 시스템 (등록 특허)', ja: '社員法人カード管理システム（特許）', zh: '企业员工商务卡管理系统（发明专利）' },
+        org: 'Intellectual Property',
+        work: { en: 'Systems & Software Invention', ko: '시스템 및 소프트웨어 발명', ja: 'システム・ソフトウェア発明', zh: '系统与软件发明' },
+        detail: {
+          en: 'Registered patent demonstrating early systems architecture and technical invention alongside Electrical Engineering training at NYU Tandon.',
+          ko: 'NYU Tandon 전기공학 전공과 더불어 초기부터 시스템 아키텍처 설계와 기술 발명 역량을 입증한 등록 특허입니다.',
+          ja: 'NYU Tandon 電気工学の専門知識と並び、早くからのシステム設計および技術発明力を示す登録特許です。',
+          zh: '体现了扎实的系统架构设计与技术创新能力，与 NYU Tandon 电子工程背景相辅相成。',
+        },
       },
     ];
 
@@ -755,39 +1264,126 @@
       {
         id: 'six-lights',
         title: 'Six Lights, One Star',
-        badge: 'Grand Prize · AICU Vol. 31 Front Cover',
+        badge: { en: 'Grand Prize · AICU Vol. 31 Front Cover', ko: '대상 · AICU Vol. 31 앞표지', ja: 'グランプリ · AICU Vol.31 表紙', zh: '特等奖 · AICU Vol.31 封面' },
         image: 'assets/six-lights-one-star.jpg',
         serviceTarget: 'AI Artwork & Editorial Illustration',
-        description: 'Grand Prize-winning editorial concept celebrating convergence, luminous storytelling, and gallery-grade atmospheric composition for AICU Magazine Vol. 31.',
+        description: {
+          en: 'Grand Prize-winning editorial concept celebrating convergence, luminous storytelling, and gallery-grade atmospheric composition for AICU Magazine Vol. 31.',
+          ko: 'AICU Magazine Vol. 31 대상 수상작으로, 빛의 수렴과 서사를 갤러리급 분위기로 담아낸 에디토리얼 커버 아트워크입니다.',
+          ja: 'AICU Magazine Vol.31 グランプリ受賞作。光の収束と物語性をギャラリー品質の構図で描いたカバーアートです。',
+          zh: 'AICU Magazine Vol.31 特等奖作品，以画廊级光影构图呈现汇聚与叙事美感。',
+        },
       },
       {
         id: 'saki-museum',
         title: "Saki's Museum of Memories",
-        badge: 'Honorable Mention · AICU Vol. 31 Back Cover',
+        badge: { en: 'Honorable Mention · AICU Vol. 31 Back Cover', ko: '입선 · AICU Vol. 31 뒷표지', ja: '佳作 · AICU Vol.31 裏表紙', zh: '荣誉提名 · AICU Vol.31 封底' },
         image: 'assets/sakis-museum-of-memories.jpg',
-        serviceTarget: 'Poster Design (Print & Campaign)',
-        description: 'Emotive narrative visual worldbuilding exploring memory and architectural light, featured on the back cover of AICU Magazine Vol. 31 paperback.',
+        serviceTarget: 'Poster Design & AI Short Film',
+        description: {
+          en: 'Emotive narrative visual worldbuilding exploring memory and architectural light, featured on the back cover of AICU Magazine Vol. 31 paperback.',
+          ko: '기억과 건축적 빛을 서정적으로 풀어낸 비주얼 월드빌딩 작품으로, AICU Magazine Vol. 31 페이퍼백 뒷표지에 수록되었습니다.',
+          ja: '記憶と建築的な光を叙情的に描いたワールドビルディング作品。AICU Vol.31 ペーパーバック裏表紙に収録されました。',
+          zh: '探索记忆与建筑光影的情感叙事世界观作品，收录于 AICU Magazine Vol.31 平装版封底。',
+        },
       },
       {
         id: 'quantum-lattice',
         title: 'Post-Quantum Lattice & Firmware Systems',
-        badge: 'Quantum Cyber Security Engineering',
+        badge: { en: 'Quantum Cyber Security Engineering', ko: '양자 사이버 보안 엔지니어링', ja: '量子サイバーセキュリティ工学', zh: '量子网络安全工程' },
         image: 'assets/hero-quantum-art.jpg',
         serviceTarget: 'Quantum Cyber Security — Firmware',
-        description: 'Visualizing quantum-resilient keypair cryptography and embedded firmware architecture engineered for next-generation software and hardware defense.',
+        description: {
+          en: 'Visualizing quantum-resilient keypair cryptography and embedded firmware architecture engineered for next-generation software and hardware defense.',
+          ko: '차세대 소프트웨어와 하드웨어 방어를 위한 양자 내성 키페어 암호 및 임베디드 펌웨어 아키텍처를 시각화한 대표 키 비주얼입니다.',
+          ja: '次世代ソフトウェア・ハードウェア防御に向けた耐量子鍵ペア暗号と組み込みファームウェア構造を可視化したビジュアルです。',
+          zh: '展现面向下一代软硬件防御的抗量子密钥对密码与嵌入式固件安全架构。',
+        },
       },
     ];
 
+    const ADDITIONAL_WORKS = [
+      {
+        tag: { en: 'Animated Short Film', ko: '단편 애니메이션', ja: '短編アニメーション', zh: '动画短片' },
+        title: 'The Use of an Empty Space',
+        desc: {
+          en: '빈칸의 쓸모 — Procedural short animated film exploring how absence transforms meaning; featured on SVAIFF KOREA 2026 & AI-ARTS.org.',
+          ko: '빈칸의 쓸모 — 비움이 의미를 바꾸는 과정을 담은 절차적 단편 애니메이션. SVAIFF KOREA 2026 및 AI-ARTS.org 소개작.',
+          ja: '빈칸의 쓸모 — 余白が意味を変える過程を描いたプロシージャル短編アニメ。SVAIFF KOREA 2026・AI-ARTS.org出展。',
+          zh: '《留白之用》— 探索“缺失如何改变意义”的程序化动画短片，入选 SVAIFF KOREA 2026 与 AI-ARTS.org。',
+        },
+      },
+      {
+        tag: { en: 'AI Editorial Poster', ko: 'AI 에디토리얼 포스터', ja: 'AIポスター', zh: 'AI 创意海报' },
+        title: 'Dokkaebi Night Repair Shop',
+        desc: {
+          en: '도깨비 야간수선소 — 300 dpi folklore poster reimagining Korea’s dokkaebi as a late-night Euljiro repair craftsperson.',
+          ko: '도깨비 야간수선소 — 한국 전래 설화의 도깨비를 서울 을지로의 야간 수선공으로 재해석한 300 dpi 포스터.',
+          ja: '도깨비 야간수선소 — 韓国の伝統的なトッケビを現代ソウルの夜間修理職人として再解釈した300dpiポスター。',
+          zh: '《鬼怪夜间修理铺》— 将韩国传统鬼怪重塑为首尔乙支路深夜修理匠人的 300 dpi 创意海报。',
+        },
+      },
+      {
+        tag: { en: 'A2 Campaign Poster', ko: 'A2 공익 캠페인 포스터', ja: 'A2 キャンペーンポスター', zh: 'A2 公益宣传海报' },
+        title: 'One File, Countless Nights',
+        desc: {
+          en: '파일 하나, 수많은 밤 — Public-interest IP protection poster visualizing research blueprints folded into a paper airplane.',
+          ko: '파일 하나, 수많은 밤 — 연구노트와 설계도로 접은 종이비행기를 통해 지식재산 보호를 표현한 A2 공익 포스터.',
+          ja: '파일 하나, 수많은 밤 — 研究ノートと設計図の紙飛行機で知的財産保護を表現したA2ポスター。',
+          zh: '《一份文件，无数个夜晚》— 以研究手稿折成的纸飞机隐喻知识产权保护的 A2 公益海报。',
+        },
+      },
+      {
+        tag: { en: 'Procedural Digital Art', ko: '절차적 디지털 아트', ja: 'プロシージャルアート', zh: '程序化数字艺术' },
+        title: 'Vessel of Memory',
+        desc: {
+          en: '기억의 그릇 — High-resolution (6400×5400) algorithmic moon-jar artwork rendered with Python, NumPy, and Pillow.',
+          ko: '기억의 그릇 — 한국의 달항아리를 주제로 Python·NumPy·Pillow로 절차적 렌더링한 6400×5400 초고해상도 아트워크.',
+          ja: '기억의 그릇 — 韓国の月壺をモチーフにPython・NumPy・Pillowで生成した6400×5400の高解像度アート。',
+          zh: '《记忆之器》— 以韩国月亮罐为灵感，使用 Python、NumPy 与 Pillow 程序化渲染的 6400×5400 高清艺术作品。',
+        },
+      },
+    ];
+
+    const EDU_ITEMS = [
+      {
+        dot: 'bg-sky-400',
+        title: { en: 'Quantum Cyber Security Engineer', ko: '양자 사이버 보안 엔지니어', ja: '量子サイバーセキュリティエンジニア', zh: '量子网络安全工程师' },
+        sub: { en: 'Keypair cryptography, software & firmware security', ko: '키페어 암호화, 소프트웨어 & 펌웨어 보안', ja: '鍵ペア暗号、ソフトウェア＆ファームウェアセキュリティ', zh: '密钥对密码、软件与固件安全' },
+      },
+      {
+        dot: 'bg-emerald-400',
+        title: { en: 'Open-Source & Mobile App Developer', ko: '오픈소스 & 모바일 앱 개발자', ja: 'オープンソース & モバイルアプリ開発者', zh: '开源桌面与移动应用开发者' },
+        sub: { en: 'Project Max (Desktop), Pocketlendor, 소소일기, 약먹자', ko: 'Project Max (데스크톱), 포켓렌더, 소소일기, 약먹자', ja: 'Project Max (Desktop), Pocketlendor, 소소일기, 약먹자', zh: 'Project Max (桌面端), Pocketlendor, 소소일기, 약먹자' },
+      },
+      {
+        dot: 'bg-sky-400',
+        title: { en: 'Senior Staff of Education, Elixirr (2024–2025)', ko: 'Elixirr 교육 시니어 스태프 (2024–2025)', ja: 'Elixirr シニアエデュケーションスタッフ (2024–2025)', zh: 'Elixirr 高级教育专员 (2024–2025)' },
+        sub: { en: 'Microsoft Azure cloud maintenance, Python, C, C++', ko: 'Microsoft Azure 클라우드 유지보수, Python, C, C++', ja: 'Microsoft Azure クラウド保守、Python、C、C++', zh: 'Microsoft Azure 云运维、Python、C、C++' },
+      },
+      {
+        dot: 'bg-amber-400',
+        title: { en: 'B.S. Electrical Engineering, NYU Tandon (2017–2024)', ko: '뉴욕대학교(NYU Tandon) 전기공학 학사 (2017–2024)', ja: 'ニューヨーク大学 (NYU Tandon) 電気工学学士 (2017–2024)', zh: '纽约大学 (NYU Tandon) 电子工程学士 (2017–2024)' },
+        sub: { en: 'NYU Data Science Bootcamp Certificate (2023)', ko: 'NYU 데이터 사이언스 부트캠프 수료 (2023)', ja: 'NYU データサイエンスブートキャンプ修了 (2023)', zh: 'NYU 数据科学训练营证书 (2023)' },
+      },
+    ];
+
+    let currentLang = 'en';
     let activeDisciplineFilter = 'all';
+    let activeProjectFilter = 'all';
     let activeAwardFilter = 'all';
     let lastFormattedBrief = '';
     let activeLightboxItem = null;
     let toastTimer = null;
 
+    function t(val) {
+      if (typeof val === 'string') return val;
+      return (val && (val[currentLang] || val.en)) || '';
+    }
+
     function showToast(message) {
       const toast = document.getElementById('toast');
-      const msgEl = document.getElementById('toast-message');
-      msgEl.textContent = message;
+      document.getElementById('toast-message').textContent = message;
       toast.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
       toast.classList.add('opacity-100', 'translate-y-0');
       if (toastTimer) clearTimeout(toastTimer);
@@ -799,9 +1395,7 @@
 
     function copyText(text, successMsg) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => {
-          showToast(successMsg);
-        }).catch(() => fallbackCopy(text, successMsg));
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
       } else {
         fallbackCopy(text, successMsg);
       }
@@ -819,9 +1413,28 @@
         document.execCommand('copy');
         showToast(successMsg);
       } catch (e) {
-        showToast('Could not copy automatically — please select and copy.');
+        showToast('Could not copy automatically.');
       }
       document.body.removeChild(ta);
+    }
+
+    function applyTranslations() {
+      const dict = I18N[currentLang] || I18N.en;
+      document.documentElement.lang = currentLang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      const briefInput = document.getElementById('project-brief');
+      if (briefInput && dict.form_placeholder) {
+        briefInput.placeholder = dict.form_placeholder;
+      }
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        const active = btn.getAttribute('data-lang') === currentLang;
+        btn.classList.toggle('bg-slate-800', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('text-slate-400', !active);
+      });
     }
 
     function renderServices() {
@@ -829,18 +1442,25 @@
       const filtered = activeDisciplineFilter === 'all'
         ? SERVICES
         : SERVICES.filter(s => s.discipline === activeDisciplineFilter);
+      const dict = I18N[currentLang] || I18N.en;
 
       grid.innerHTML = filtered.map(service => {
-        const isQuantum = service.discipline === 'quantum';
-        const badgeCls = isQuantum
-          ? 'bg-sky-500/15 text-sky-300 border-sky-400/25'
-          : 'bg-amber-500/15 text-amber-300 border-amber-400/25';
-        const iconBg = isQuantum
-          ? 'bg-sky-500/10 border-sky-400/20 text-sky-400'
-          : 'bg-amber-500/10 border-amber-400/20 text-amber-400';
-        const btnHover = isQuantum
-          ? 'hover:border-sky-400/50 hover:text-sky-300'
-          : 'hover:border-amber-400/50 hover:text-amber-300';
+        let badgeCls = 'bg-amber-500/15 text-amber-300 border-amber-400/25';
+        let iconBg = 'bg-amber-500/10 border-amber-400/20 text-amber-400';
+        let checkCls = 'text-amber-400';
+        let btnHover = 'hover:border-amber-400/50 hover:text-amber-300';
+
+        if (service.discipline === 'quantum') {
+          badgeCls = 'bg-sky-500/15 text-sky-300 border-sky-400/25';
+          iconBg = 'bg-sky-500/10 border-sky-400/20 text-sky-400';
+          checkCls = 'text-sky-400';
+          btnHover = 'hover:border-sky-400/50 hover:text-sky-300';
+        } else if (service.discipline === 'apps') {
+          badgeCls = 'bg-emerald-500/15 text-emerald-300 border-emerald-400/25';
+          iconBg = 'bg-emerald-500/10 border-emerald-400/20 text-emerald-400';
+          checkCls = 'text-emerald-400';
+          btnHover = 'hover:border-emerald-400/50 hover:text-emerald-300';
+        }
 
         return `
           <article class="glass-card rounded-2xl p-6 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5">
@@ -850,15 +1470,15 @@
                   <i data-lucide="${service.icon}" class="w-5 h-5"></i>
                 </div>
                 <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold border ${badgeCls}">
-                  ${service.badge}
+                  ${t(service.badge)}
                 </span>
               </div>
-              <h3 class="text-lg font-bold text-white tracking-tight">${service.title}</h3>
-              <p class="text-sm text-slate-400 mt-2.5 leading-relaxed">${service.description}</p>
+              <h3 class="text-lg font-bold text-white tracking-tight">${t(service.title)}</h3>
+              <p class="text-sm text-slate-400 mt-2.5 leading-relaxed">${t(service.description)}</p>
               <ul class="mt-4 space-y-1.5">
-                ${service.deliverables.map(item => `
+                ${t(service.deliverables).map(item => `
                   <li class="flex items-center gap-2 text-xs text-slate-300">
-                    <i data-lucide="check" class="w-3.5 h-3.5 ${isQuantum ? 'text-sky-400' : 'text-amber-400'} shrink-0"></i>
+                    <i data-lucide="check" class="w-3.5 h-3.5 ${checkCls} shrink-0"></i>
                     <span>${item}</span>
                   </li>
                 `).join('')}
@@ -867,7 +1487,54 @@
             <div class="mt-6 pt-4 border-t border-slate-800/80">
               <button type="button" data-select-service="${service.selectValue}"
                       class="request-service-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-200 bg-obsidian/70 border border-slate-700/80 ${btnHover} transition-colors">
-                <span>Request This Service</span>
+                <span>${dict.btn_request_service}</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function renderProjects() {
+      const grid = document.getElementById('projects-grid');
+      const filtered = activeProjectFilter === 'all'
+        ? PROJECTS
+        : PROJECTS.filter(p => p.category === activeProjectFilter);
+      const dict = I18N[currentLang] || I18N.en;
+
+      grid.innerHTML = filtered.map(proj => {
+        const isSky = proj.accent === 'sky';
+        const pillCls = isSky
+          ? 'bg-sky-500/15 text-sky-300 border-sky-400/30'
+          : 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30';
+        const iconName = proj.category === 'desktop' ? 'terminal' : 'smartphone';
+        const iconColor = isSky ? 'text-sky-400' : 'text-emerald-400';
+
+        return `
+          <article class="glass-card rounded-2xl p-6 flex flex-col justify-between gap-5">
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border ${pillCls}">
+                  <i data-lucide="${iconName}" class="w-3.5 h-3.5 ${iconColor}"></i>
+                  ${t(proj.badge)}
+                </span>
+                <span class="text-[11px] font-medium text-slate-400">${proj.platform}</span>
+              </div>
+              <h3 class="text-xl font-bold text-white tracking-tight">${proj.title}</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">${t(proj.description)}</p>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                ${proj.tags.map(tag => `
+                  <span class="px-2.5 py-1 rounded-md text-[11px] font-medium bg-obsidian/80 text-slate-300 border border-slate-800">${tag}</span>
+                `).join('')}
+              </div>
+            </div>
+            <div class="pt-3 border-t border-slate-800/80 flex items-center justify-end">
+              <button type="button" data-select-service="${proj.serviceTarget}"
+                      class="request-service-btn inline-flex items-center gap-1.5 text-xs font-semibold ${isSky ? 'text-sky-300 hover:text-sky-200' : 'text-emerald-300 hover:text-emerald-200'} transition-colors">
+                <span>${dict.btn_request_similar}</span>
                 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
               </button>
             </div>
@@ -898,15 +1565,15 @@
               <div class="flex items-center justify-between gap-2">
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border ${pillCls}">
                   <i data-lucide="${iconName}" class="w-3.5 h-3.5 ${iconColor}"></i>
-                  ${item.tier}
+                  ${t(item.tier)}
                 </span>
                 <span class="text-xs font-medium text-slate-400">${item.date}</span>
               </div>
               <div>
-                <h3 class="text-lg font-bold text-white leading-snug">${item.title}</h3>
-                <p class="text-xs font-medium text-slate-400 mt-1">${item.org} · <span class="text-slate-200">${item.work}</span></p>
+                <h3 class="text-lg font-bold text-white leading-snug">${t(item.title)}</h3>
+                <p class="text-xs font-medium text-slate-400 mt-1">${item.org} · <span class="text-slate-200">${t(item.work)}</span></p>
               </div>
-              <p class="text-sm text-slate-300 leading-relaxed">${item.detail}</p>
+              <p class="text-sm text-slate-300 leading-relaxed">${t(item.detail)}</p>
             </div>
           </article>
         `;
@@ -929,14 +1596,45 @@
             </span>
           </div>
           <div class="p-5">
-            <p class="text-[11px] font-semibold uppercase tracking-wider text-amber-300">${work.badge}</p>
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-amber-300">${t(work.badge)}</p>
             <h3 class="text-base font-bold text-white mt-1 group-hover:text-sky-300 transition-colors">${work.title}</h3>
-            <p class="text-xs text-slate-400 mt-2 leading-relaxed line-clamp-2">${work.description}</p>
+            <p class="text-xs text-slate-400 mt-2 leading-relaxed line-clamp-2">${t(work.description)}</p>
           </div>
         </button>
       `).join('');
 
+      const addGrid = document.getElementById('additional-works-grid');
+      addGrid.innerHTML = ADDITIONAL_WORKS.map(w => `
+        <div class="p-4 rounded-xl bg-obsidian/70 border border-slate-800/90">
+          <span class="text-[11px] font-semibold text-amber-300 uppercase tracking-wide">${t(w.tag)}</span>
+          <h4 class="text-sm font-semibold text-white mt-1">${w.title}</h4>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">${t(w.desc)}</p>
+        </div>
+      `).join('');
+
       lucide.createIcons();
+    }
+
+    function renderEdu() {
+      const list = document.getElementById('edu-list');
+      list.innerHTML = EDU_ITEMS.map(item => `
+        <li class="flex items-start gap-2">
+          <span class="w-1.5 h-1.5 rounded-full ${item.dot} mt-1.5 shrink-0"></span>
+          <span><strong class="text-white">${t(item.title)}</strong> — ${t(item.sub)}</span>
+        </li>
+      `).join('');
+    }
+
+    function setLanguage(lang) {
+      if (!I18N[lang]) return;
+      currentLang = lang;
+      try { localStorage.setItem(LANG_STORAGE_KEY, lang); } catch (e) {}
+      applyTranslations();
+      renderServices();
+      renderProjects();
+      renderAwards();
+      renderShowcase();
+      renderEdu();
     }
 
     function jumpToContactWithService(serviceValue) {
@@ -945,30 +1643,27 @@
       const confirmation = document.getElementById('request-confirmation');
       const card = document.getElementById('contact-form-card');
 
-      // Show form if confirmation panel was open
       confirmation.classList.add('hidden');
       form.classList.remove('hidden');
 
-      if (select) {
-        select.value = serviceValue;
-      }
+      if (select) select.value = serviceValue;
       document.getElementById('contact').scrollIntoView({ behavior: 'smooth', block: 'start' });
       card.classList.remove('form-highlight');
       void card.offsetWidth;
       card.classList.add('form-highlight');
-      showToast('Selected: ' + serviceValue);
+      showToast(serviceValue);
     }
 
     function openLightbox(workId) {
       const work = SHOWCASE_VISUALS.find(w => w.id === workId);
       if (!work) return;
       activeLightboxItem = work;
-      document.getElementById('lightbox-badge').textContent = work.badge;
+      document.getElementById('lightbox-badge').textContent = t(work.badge);
       document.getElementById('lightbox-title').textContent = work.title;
       const img = document.getElementById('lightbox-img');
       img.src = work.image;
       img.alt = work.title;
-      document.getElementById('lightbox-desc').textContent = work.description;
+      document.getElementById('lightbox-desc').textContent = t(work.description);
       const modal = document.getElementById('lightbox-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -995,9 +1690,7 @@
     function saveInquiries(list) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 6)));
-      } catch (e) {
-        // Ignore storage restrictions
-      }
+      } catch (e) {}
     }
 
     function renderRecentInquiries() {
@@ -1019,7 +1712,7 @@
           </div>
           <button type="button" data-copy-ref="${item.ref}"
                   class="copy-saved-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 shrink-0">
-            Copy
+            ${(I18N[currentLang] || I18N.en).btn_copy}
           </button>
         </div>
       `).join('');
@@ -1027,21 +1720,13 @@
 
     function handleFormSubmit(event) {
       event.preventDefault();
-      const nameInput = document.getElementById('client-name');
-      const emailInput = document.getElementById('client-email');
-      const orgInput = document.getElementById('client-org');
-      const serviceInput = document.getElementById('service-type');
-      const timelineInput = document.getElementById('timeline');
-      const budgetInput = document.getElementById('budget');
-      const briefInput = document.getElementById('project-brief');
-
-      const name = nameInput.value.trim();
-      const email = emailInput.value.trim();
-      const org = orgInput.value.trim() || 'Independent / Not specified';
-      const service = serviceInput.value;
-      const timeline = timelineInput.value;
-      const budget = budgetInput.value;
-      const brief = briefInput.value.trim();
+      const name = document.getElementById('client-name').value.trim();
+      const email = document.getElementById('client-email').value.trim();
+      const org = document.getElementById('client-org').value.trim() || 'Independent';
+      const service = document.getElementById('service-type').value;
+      const timeline = document.getElementById('timeline').value;
+      const budget = document.getElementById('budget').value;
+      const brief = document.getElementById('project-brief').value.trim();
 
       const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
       let valid = true;
@@ -1056,7 +1741,7 @@
       if (brief.length < 15) valid = false;
 
       if (!valid) {
-        showToast('Please complete the highlighted fields.');
+        showToast('Please check the highlighted fields.');
         return;
       }
 
@@ -1089,17 +1774,27 @@
 
       document.getElementById('work-request-form').classList.add('hidden');
       document.getElementById('request-confirmation').classList.remove('hidden');
-      showToast('Work request brief prepared!');
+      showToast((I18N[currentLang] || I18N.en).confirm_title);
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      renderServices();
-      renderAwards();
-      renderShowcase();
+      try {
+        const savedLang = localStorage.getItem(LANG_STORAGE_KEY);
+        if (savedLang && I18N[savedLang]) currentLang = savedLang;
+      } catch (e) {}
+
+      setLanguage(currentLang);
       renderRecentInquiries();
       lucide.createIcons();
 
-      // Mobile menu toggle
+      // Language buttons
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          setLanguage(btn.getAttribute('data-lang'));
+        });
+      });
+
+      // Mobile menu
       const mobileBtn = document.getElementById('mobile-menu-btn');
       const mobileMenu = document.getElementById('mobile-menu');
       mobileBtn.addEventListener('click', () => {
@@ -1114,15 +1809,11 @@
         });
       });
 
-      // Copy email buttons
-      document.getElementById('nav-copy-email').addEventListener('click', () => {
-        copyText(EMAIL_ADDRESS, 'Email copied: ' + EMAIL_ADDRESS);
-      });
-      document.getElementById('contact-copy-email').addEventListener('click', () => {
-        copyText(EMAIL_ADDRESS, 'Email copied: ' + EMAIL_ADDRESS);
-      });
+      // Copy email
+      document.getElementById('nav-copy-email').addEventListener('click', () => copyText(EMAIL_ADDRESS, EMAIL_ADDRESS));
+      document.getElementById('contact-copy-email').addEventListener('click', () => copyText(EMAIL_ADDRESS, EMAIL_ADDRESS));
 
-      // Service filter tabs
+      // Service filters
       document.querySelectorAll('.service-filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           activeDisciplineFilter = btn.getAttribute('data-service-filter');
@@ -1138,14 +1829,32 @@
         });
       });
 
-      // Delegate service card "Request This Service" buttons
-      document.getElementById('services-grid').addEventListener('click', (e) => {
-        const btn = e.target.closest('.request-service-btn');
-        if (!btn) return;
-        jumpToContactWithService(btn.getAttribute('data-select-service'));
+      // Project filters
+      document.querySelectorAll('.project-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeProjectFilter = btn.getAttribute('data-project-filter');
+          document.querySelectorAll('.project-filter-btn').forEach(b => {
+            const active = b === btn;
+            b.setAttribute('aria-selected', String(active));
+            b.classList.toggle('bg-slate-800', active);
+            b.classList.toggle('text-white', active);
+            b.classList.toggle('text-slate-400', !active);
+          });
+          renderProjects();
+        });
       });
 
-      // Award filter tabs
+      // Delegate "Request This Service" / "Request Similar Build"
+      document.getElementById('services-grid').addEventListener('click', (e) => {
+        const btn = e.target.closest('.request-service-btn');
+        if (btn) jumpToContactWithService(btn.getAttribute('data-select-service'));
+      });
+      document.getElementById('projects-grid').addEventListener('click', (e) => {
+        const btn = e.target.closest('.request-service-btn');
+        if (btn) jumpToContactWithService(btn.getAttribute('data-select-service'));
+      });
+
+      // Award filters
       document.querySelectorAll('.award-filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           activeAwardFilter = btn.getAttribute('data-award-filter');
@@ -1160,14 +1869,11 @@
         });
       });
 
-      // Delegate showcase lightbox open
+      // Lightbox
       document.getElementById('featured-visuals-grid').addEventListener('click', (e) => {
         const card = e.target.closest('.showcase-card');
-        if (!card) return;
-        openLightbox(card.getAttribute('data-open-work'));
+        if (card) openLightbox(card.getAttribute('data-open-work'));
       });
-
-      // Lightbox controls
       document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
       document.getElementById('lightbox-modal').addEventListener('click', (e) => {
         if (e.target.id === 'lightbox-modal') closeLightbox();
@@ -1182,17 +1888,15 @@
         jumpToContactWithService(target);
       });
 
-      // Live character counter
+      // Character count & Form
       const briefEl = document.getElementById('project-brief');
       const countEl = document.getElementById('brief-count');
       briefEl.addEventListener('input', () => {
         countEl.textContent = briefEl.value.length + ' / 1500';
       });
-
-      // Form submit & confirmation buttons
       document.getElementById('work-request-form').addEventListener('submit', handleFormSubmit);
       document.getElementById('copy-brief-btn').addEventListener('click', () => {
-        if (lastFormattedBrief) copyText(lastFormattedBrief, 'Formatted work brief copied!');
+        if (lastFormattedBrief) copyText(lastFormattedBrief, 'Copied!');
       });
       document.getElementById('new-request-btn').addEventListener('click', () => {
         document.getElementById('work-request-form').reset();
@@ -1201,18 +1905,16 @@
         document.getElementById('work-request-form').classList.remove('hidden');
       });
 
-      // Recent inquiries actions
       document.getElementById('recent-inquiries-list').addEventListener('click', (e) => {
         const btn = e.target.closest('.copy-saved-btn');
         if (!btn) return;
         const ref = btn.getAttribute('data-copy-ref');
         const found = loadSavedInquiries().find(i => i.ref === ref);
-        if (found) copyText(found.formattedBrief, 'Copied request ' + ref);
+        if (found) copyText(found.formattedBrief, 'Copied ' + ref);
       });
       document.getElementById('clear-inquiries-btn').addEventListener('click', () => {
         saveInquiries([]);
         renderRecentInquiries();
-        showToast('Cleared prepared requests list.');
       });
     });
   </script>
