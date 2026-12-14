@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Max Kim — Quantum Cyber Security Engineering &amp; AI Art Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#07090f',
+            surface: '#0e131f',
+            surfaceLight: '#151c2e',
+            quantum: '#38bdf8',
+            atelier: '#f59e0b',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #07090f;
+      color: #e2e8f0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+    .grid-backdrop {
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(245, 158, 11, 0.035) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    .glass-card {
+      background: rgba(14, 19, 31, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .glass-card:hover {
+      border-color: rgba(148, 163, 184, 0.28);
+    }
+    .glow-cyan {
+      box-shadow: 0 0 36px -10px rgba(56, 189, 248, 0.25);
+    }
+    .glow-amber {
+      box-shadow: 0 0 36px -10px rgba(245, 158, 11, 0.24);
+    }
+    .form-highlight {
+      animation: pulseRing 1.4s ease-out;
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.55); }
+      70% { box-shadow: 0 0 0 14px rgba(56, 189, 248, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-500/30 selection:text-sky-100">
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite"
+       class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300 max-w-sm">
+    <div class="glass-card rounded-xl px-4 py-3 flex items-center gap-3 shadow-2xl border border-sky-400/30">
+      <i data-lucide="check-circle-2" class="w-5 h-5 text-sky-400 shrink-0"></i>
+      <span id="toast-message" class="text-sm text-slate-100 font-medium">Copied to clipboard</span>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-obsidian/85 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="h-16 flex items-center justify-between gap-4">
+        <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+          <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-sky-500/20 via-slate-900 to-amber-500/20 border border-slate-700/80 flex items-center justify-center">
+            <span class="text-sm font-extrabold tracking-tight bg-gradient-to-r from-sky-400 to-amber-400 bg-clip-text text-transparent">MK</span>
+          </div>
+          <div class="leading-tight">
+            <span class="block text-sm font-bold text-white tracking-tight">Max Kim</span>
+            <span class="block text-[11px] text-slate-400">Quantum Security · AI Art</span>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300" aria-label="Primary">
+          <a href="#services" class="hover:text-white transition-colors">Services</a>
+          <a href="#awards" class="hover:text-white transition-colors">Awards &amp; Honors</a>
+          <a href="#showcase" class="hover:text-white transition-colors">Showcase</a>
+          <a href="#about" class="hover:text-white transition-colors">Background</a>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-3">
+          <button id="nav-copy-email" type="button"
+                  class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-white px-3 py-2 rounded-lg border border-slate-800 hover:border-slate-700 bg-surface/60 transition-colors">
+            <i data-lucide="mail" class="w-3.5 h-3.5 text-sky-400"></i>
+            <span>max7564@gmail.com</span>
+          </button>
+          <a href="#contact"
+             class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-950 bg-gradient-to-r from-sky-400 to-amber-400 hover:from-sky-300 hover:to-amber-300 px-4 py-2 rounded-lg transition-all shadow-lg">
+            <span>Request Work</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false"
+                class="md:hidden p-2 rounded-lg border border-slate-800 text-slate-300 hover:text-white hover:bg-surface">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800/80 bg-surface/95 backdrop-blur-md">
+      <div class="px-4 py-4 space-y-2">
+        <a href="#services" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800/70">Services</a>
+        <a href="#awards" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800/70">Awards &amp; Honors</a>
+        <a href="#showcase" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800/70">Showcase</a>
+        <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800/70">Background</a>
+        <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-950 bg-gradient-to-r from-sky-400 to-amber-400 text-center mt-2">Request Work</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden grid-backdrop border-b border-slate-800/70">
+      <div class="absolute inset-0 bg-gradient-to-b from-sky-500/[0.06] via-transparent to-obsidian pointer-events-none"></div>
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-16 lg:pt-20 lg:pb-24 relative">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                Available for Consulting &amp; Creative Commissions
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-slate-800/80 text-slate-300 border border-slate-700/80">
+                <i data-lucide="globe" class="w-3.5 h-3.5 text-sky-400"></i>
+                Seoul · Remote Worldwide (EN / KR)
+              </span>
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight text-white leading-[1.1]">
+              <span class="text-sky-400">Quantum Cyber Security</span>
+              <span class="block text-slate-200">meets</span>
+              <span class="bg-gradient-to-r from-amber-300 via-amber-400 to-orange-400 bg-clip-text text-transparent">AI Art &amp; Cinema.</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+              I'm <strong class="text-white font-semibold">Max Kim</strong> (Donghyun Kim) — a Quantum Cyber Security Engineer specializing in <strong class="text-sky-300 font-medium">software and firmware</strong> protection, and an award-winning <strong class="text-amber-300 font-medium">AI artist &amp; visual designer</strong> crafting magazine covers, posters, and short films.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3.5 pt-2">
+              <a href="#contact"
+                 class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold text-slate-950 bg-gradient-to-r from-sky-400 to-amber-400 hover:from-sky-300 hover:to-amber-300 transition-all shadow-lg">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Start a Project Request</span>
+              </a>
+              <a href="#services"
+                 class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-semibold text-slate-100 bg-surface hover:bg-surfaceLight border border-slate-700/80 transition-colors">
+                <span>Explore Services</span>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400"></i>
+              </a>
+            </div>
+
+            <!-- Verified Quick Proof Bar -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-5 pt-4 border-t border-slate-800/80 max-w-xl">
+              <div>
+                <p class="text-xl sm:text-2xl font-bold text-amber-300">Grand Prize</p>
+                <p class="text-xs text-slate-400 mt-0.5">AICU Vol. 31 Cover Sprint</p>
+              </div>
+              <div>
+                <p class="text-xl sm:text-2xl font-bold text-sky-300">SW + FW</p>
+                <p class="text-xs text-slate-400 mt-0.5">Quantum Security &amp; Crypto</p>
+              </div>
+              <div>
+                <p class="text-xl sm:text-2xl font-bold text-white">NYU EE</p>
+                <p class="text-xs text-slate-400 mt-0.5">Tandon Engineering · Patent</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Visual Card -->
+          <div class="lg:col-span-5">
+            <div class="glass-card rounded-2xl p-3 glow-cyan">
+              <div class="relative rounded-xl overflow-hidden bg-slate-950 aspect-[16/10]">
+                <img src="assets/hero-quantum-art.jpg"
+                     alt="Abstract architectural visualization of post-quantum lattice cryptography and luminous creative streams"
+                     class="w-full h-full object-cover max-w-full" />
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent"></div>
+                <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/30 backdrop-blur-sm">PQC &amp; Firmware</span>
+                    <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/30 backdrop-blur-sm">AI Visual Direction</span>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-3 px-2 pb-1 flex items-center justify-between text-xs text-slate-400">
+                <span class="flex items-center gap-1.5">
+                  <i data-lucide="shield-check" class="w-4 h-4 text-sky-400"></i>
+                  Engineering Precision
+                </span>
+                <span class="text-slate-600">×</span>
+                <span class="flex items-center gap-1.5">
+                  <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i>
+                  Editorial Artistry
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16 lg:py-24 border-b border-slate-800/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div class="max-w-2xl">
+            <p class="text-xs font-semibold uppercase tracking-widest text-sky-400 mb-2">Services &amp; Capabilities</p>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Two disciplines, one studio.</h2>
+            <p class="text-slate-400 mt-3 text-sm sm:text-base">
+              Commission specialized quantum cybersecurity engineering for software and firmware, or partner on AI-driven artwork, posters, and narrative films.
+            </p>
+          </div>
+
+          <!-- Discipline Filter Controls -->
+          <div class="inline-flex flex-wrap items-center gap-2 bg-surface p-1.5 rounded-xl border border-slate-800 self-start md:self-auto" role="tablist" aria-label="Filter services">
+            <button type="button" data-service-filter="all" role="tab" aria-selected="true"
+                    class="service-filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-all bg-slate-800 text-white shadow">
+              All Services (6)
+            </button>
+            <button type="button" data-service-filter="quantum" role="tab" aria-selected="false"
+                    class="service-filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-sky-300">
+              Quantum Security (3)
+            </button>
+            <button type="button" data-service-filter="creative" role="tab" aria-selected="false"
+                    class="service-filter-btn px-3.5 py-2 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-amber-300">
+              AI Art &amp; Design (3)
+            </button>
+          </div>
+        </div>
+
+        <div id="services-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Awards & Honors Section -->
+    <section id="awards" class="py-16 lg:py-24 bg-surface/40 border-b border-slate-800/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div class="max-w-2xl">
+            <p class="text-xs font-semibold uppercase tracking-widest text-amber-400 mb-2">Recognition &amp; Credentials</p>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Awards, honors &amp; patent.</h2>
+            <p class="text-slate-400 mt-3 text-sm sm:text-base">
+              International AI art prizes, published magazine cover art, and intellectual property milestones.
+            </p>
+          </div>
+
+          <div class="inline-flex flex-wrap items-center gap-2 bg-obsidian/80 p-1.5 rounded-xl border border-slate-800 self-start md:self-auto" role="tablist" aria-label="Filter awards and credentials">
+            <button type="button" data-award-filter="all" role="tab" aria-selected="true"
+                    class="award-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-white transition-all">
+              All
+            </button>
+            <button type="button" data-award-filter="award" role="tab" aria-selected="false"
+                    class="award-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-amber-300 transition-all">
+              Awards
+            </button>
+            <button type="button" data-award-filter="credential" role="tab" aria-selected="false"
+                    class="award-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-sky-300 transition-all">
+              Patent &amp; Engineering
+            </button>
+          </div>
+        </div>
+
+        <div id="awards-grid" class="grid md:grid-cols-2 gap-5">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Creative & Technical Showcase -->
+    <section id="showcase" class="py-16 lg:py-24 border-b border-slate-800/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10">
+          <p class="text-xs font-semibold uppercase tracking-widest text-amber-400 mb-2">Selected Portfolio</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Featured works &amp; exhibitions.</h2>
+          <p class="text-slate-400 mt-3 text-sm sm:text-base">
+            Click any featured visual to inspect the full artwork and project notes.
+          </p>
+        </div>
+
+        <!-- Visual Cards (with Lightbox) -->
+        <div id="featured-visuals-grid" class="grid md:grid-cols-3 gap-6 mb-8">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <!-- Additional Selected Works Strip -->
+        <div class="glass-card rounded-2xl p-6">
+          <div class="flex items-center justify-between gap-4 mb-4">
+            <h3 class="text-sm font-semibold text-white uppercase tracking-wider">Additional 2026 Creative &amp; Film Works</h3>
+            <span class="text-xs text-slate-400">Posters · Short Films · Procedural Art</span>
+          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-4 rounded-xl bg-obsidian/70 border border-slate-800/90">
+              <span class="text-[11px] font-semibold text-amber-300 uppercase tracking-wide">Animated Short Film</span>
+              <h4 class="text-sm font-semibold text-white mt-1">The Use of an Empty Space</h4>
+              <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">빈칸의 쓸모 — Procedural short animated film exploring how absence transforms meaning; featured on SVAIFF KOREA 2026 &amp; AI-ARTS.org.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-obsidian/70 border border-slate-800/90">
+              <span class="text-[11px] font-semibold text-amber-300 uppercase tracking-wide">AI Editorial Poster</span>
+              <h4 class="text-sm font-semibold text-white mt-1">Dokkaebi Night Repair Shop</h4>
+              <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">도깨비 야간수선소 — 300 dpi folklore poster reimagining Korea's dokkaebi as a late-night Euljiro repair craftsperson.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-obsidian/70 border border-slate-800/90">
+              <span class="text-[11px] font-semibold text-amber-300 uppercase tracking-wide">A2 Campaign Poster</span>
+              <h4 class="text-sm font-semibold text-white mt-1">One File, Countless Nights</h4>
+              <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">파일 하나, 수많은 밤 — Public-interest IP protection poster visualizing research blueprints folded into a paper airplane.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-obsidian/70 border border-slate-800/90">
+              <span class="text-[11px] font-semibold text-amber-300 uppercase tracking-wide">Procedural Digital Art</span>
+              <h4 class="text-sm font-semibold text-white mt-1">Vessel of Memory</h4>
+              <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">기억의 그릇 — High-resolution (6400×5400) algorithmic moon-jar artwork rendered with Python, NumPy, and Pillow.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Background & Technical Stack -->
+    <section id="about" class="py-16 lg:py-24 bg-surface/40 border-b border-slate-800/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-5 space-y-4">
+            <p class="text-xs font-semibold uppercase tracking-widest text-sky-400">About Max Kim</p>
+            <h2 class="text-3xl font-bold text-white tracking-tight">Electrical engineering rigor, creative studio agility.</h2>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+              Trained in Electrical Engineering at <strong class="text-white">New York University (Tandon School of Engineering)</strong> and experienced across cryptographic engineering, cloud operations, and generative media, I bridge hardware-level security with compelling visual storytelling.
+            </p>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Fluent in both <strong class="text-slate-200">English (C2)</strong> and <strong class="text-slate-200">Korean (C2)</strong>, I collaborate smoothly with global engineering teams, research labs, publishers, and creative directors.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 grid sm:grid-cols-2 gap-5">
+            <div class="glass-card rounded-2xl p-6 space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-400/25 flex items-center justify-center">
+                <i data-lucide="cpu" class="w-5 h-5 text-sky-400"></i>
+              </div>
+              <h3 class="text-base font-bold text-white">Engineering Stack</h3>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <span class="px-2.5 py-1 rounded-md text-xs bg-slate-800/90 text-sky-200 border border-slate-700/80">Keypair &amp; PQC</span>
+                <span class="px-2.5 py-1 rounded-md text-xs bg-slate-800/90 text-slate-200 border border-slate-700/80">C / C++</span>
+                <span class="px-2.5 py-1 rounded-md text-xs bg-slate-800/90 text-slate-200 border border-slate-700/80">Python</span>
+                <span class="px-2.5 py-1 rounded-md text-xs bg-slate-800/90 text-slate-200 border border-slate-700/80">Verilog / VHDL</span>
+                <span class="px-2.5 py-1 rounded-md text-xs bg-slate-800/90 text-slate-200 border border-slate-700/80">Firmware Security</span>
+                <span class="px-2.5 py-1 rounded-md text-xs bg-slate-800/90 text-slate-200 border border-slate-700/80">Microsoft Azure</span>
+                <span class="px-2.5 py-1 rounded-md text-xs bg-slate-800/90 text-slate-200 border border-slate-700/80">Databricks</span>
+                <span class="px-2.5 py-1 rounded-md text-xs bg-slate-800/90 text-slate-200 border border-slate-700/80">MATLAB</span>
+              </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6 space-y-3">
+              <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/25 flex items-center justify-center">
+                <i data-lucide="graduation-cap" class="w-5 h-5 text-amber-400"></i>
+              </div>
+              <h3 class="text-base font-bold text-white">Education &amp; Experience</h3>
+              <ul class="space-y-2.5 text-xs text-slate-300">
+                <li class="flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-sky-400 mt-1.5 shrink-0"></span>
+                  <span><strong class="text-white">Quantum Cyber Security Engineer</strong> — Keypair cryptography, software &amp; firmware security</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-sky-400 mt-1.5 shrink-0"></span>
+                  <span><strong class="text-white">Senior Staff of Education, Elixirr</strong> (2024–2025) — Azure cloud maintenance, Python/C/C++</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-400 mt-1.5 shrink-0"></span>
+                  <span><strong class="text-white">B.S. Electrical Engineering</strong> — NYU Tandon School of Engineering (2017–2024)</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-400 mt-1.5 shrink-0"></span>
+                  <span><strong class="text-white">NYU Data Science Bootcamp</strong> Certificate (2023)</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Work Request Section -->
+    <section id="contact" class="py-16 lg:py-24 relative">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+          <!-- Left Info Column -->
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-widest text-sky-400 mb-2">Work Requests &amp; Commissions</p>
+              <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Let's build something extraordinary.</h2>
+              <p class="text-slate-400 mt-3 text-sm sm:text-base leading-relaxed">
+                Whether you need quantum-resilient software/firmware architecture or award-winning AI artwork, posters, and short films, submit a project brief to get started.
+              </p>
+            </div>
+
+            <div class="glass-card rounded-2xl p-5 space-y-4">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-400/25 flex items-center justify-center shrink-0">
+                    <i data-lucide="mail" class="w-5 h-5 text-sky-400"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <p class="text-xs text-slate-400">Direct Email</p>
+                    <p class="text-sm font-semibold text-white truncate">max7564@gmail.com</p>
+                  </div>
+                </div>
+                <button id="contact-copy-email" type="button"
+                        class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors shrink-0">
+                  Copy
+                </button>
+              </div>
+
+              <div class="border-t border-slate-800/80 pt-4 space-y-2.5 text-xs text-slate-300">
+                <div class="flex items-center gap-2.5">
+                  <i data-lucide="map-pin" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                  <span>Seoul Metropolitan Area, South Korea · Remote Worldwide</span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <i data-lucide="languages" class="w-4 h-4 text-sky-400 shrink-0"></i>
+                  <span>Consultations &amp; deliverables in English &amp; Korean</span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <i data-lucide="clock" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                  <span>Typical response within 24–48 hours (KST)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Session Inquiries Log -->
+            <div id="recent-inquiries-panel" class="hidden glass-card rounded-2xl p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-300">Your Prepared Requests</h3>
+                <button id="clear-inquiries-btn" type="button" class="text-xs text-slate-400 hover:text-rose-300 transition-colors">
+                  Clear list
+                </button>
+              </div>
+              <div id="recent-inquiries-list" class="space-y-2.5"></div>
+            </div>
+          </div>
+
+          <!-- Right Form Column -->
+          <div class="lg:col-span-7">
+            <div id="contact-form-card" class="glass-card rounded-2xl p-6 sm:p-8 shadow-2xl">
+              <form id="work-request-form" novalidate class="space-y-5">
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="client-name" class="block text-xs font-semibold text-slate-300 mb-1.5">Your Name <span class="text-amber-400">*</span></label>
+                    <input id="client-name" name="name" type="text" required placeholder="Alex Rivera"
+                           class="w-full rounded-xl bg-obsidian/90 border border-slate-700/90 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition-colors" />
+                    <p id="err-name" class="hidden text-xs text-rose-400 mt-1">Please enter your name.</p>
+                  </div>
+                  <div>
+                    <label for="client-email" class="block text-xs font-semibold text-slate-300 mb-1.5">Email Address <span class="text-amber-400">*</span></label>
+                    <input id="client-email" name="email" type="email" required placeholder="alex@company.com"
+                           class="w-full rounded-xl bg-obsidian/90 border border-slate-700/90 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition-colors" />
+                    <p id="err-email" class="hidden text-xs text-rose-400 mt-1">Please enter a valid email address.</p>
+                  </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="client-org" class="block text-xs font-semibold text-slate-300 mb-1.5">Organization / Studio <span class="text-slate-500 font-normal">(optional)</span></label>
+                    <input id="client-org" name="org" type="text" placeholder="Acme Labs / Independent"
+                           class="w-full rounded-xl bg-obsidian/90 border border-slate-700/90 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition-colors" />
+                  </div>
+                  <div>
+                    <label for="service-type" class="block text-xs font-semibold text-slate-300 mb-1.5">Service Needed <span class="text-amber-400">*</span></label>
+                    <select id="service-type" name="service"
+                            class="w-full rounded-xl bg-obsidian/90 border border-slate-700/90 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition-colors">
+                      <option value="Quantum Cyber Security — Software">Quantum Cyber Security — Software</option>
+                      <option value="Quantum Cyber Security — Firmware">Quantum Cyber Security — Firmware</option>
+                      <option value="Security Architecture & Cloud Consulting">Security Architecture &amp; Cloud Consulting</option>
+                      <option value="AI Artwork & Editorial Illustration">AI Artwork &amp; Editorial Illustration</option>
+                      <option value="Poster Design (Print & Campaign)">Poster Design (Print &amp; Campaign)</option>
+                      <option value="AI Short Film & Motion Direction">AI Short Film &amp; Motion Direction</option>
+                      <option value="Hybrid Engineering + Creative Project">Hybrid Engineering + Creative Project</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="timeline" class="block text-xs font-semibold text-slate-300 mb-1.5">Target Timeline</label>
+                    <select id="timeline" name="timeline"
+                            class="w-full rounded-xl bg-obsidian/90 border border-slate-700/90 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition-colors">
+                      <option value="Urgent (1–2 weeks)">Urgent (1–2 weeks)</option>
+                      <option value="Standard (3–4 weeks)" selected>Standard (3–4 weeks)</option>
+                      <option value="Flexible (1–3 months)">Flexible (1–3 months)</option>
+                      <option value="Ongoing Retainer / Advisory">Ongoing Retainer / Advisory</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="budget" class="block text-xs font-semibold text-slate-300 mb-1.5">Estimated Budget</label>
+                    <select id="budget" name="budget"
+                            class="w-full rounded-xl bg-obsidian/90 border border-slate-700/90 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition-colors">
+                      <option value="Discuss Scope">Let's Discuss Scope</option>
+                      <option value="Under $2,000">Under $2,000</option>
+                      <option value="$2,000 – $5,000">$2,000 – $5,000</option>
+                      <option value="$5,000 – $15,000">$5,000 – $15,000</option>
+                      <option value="$15,000+">$15,000+</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex items-center justify-between mb-1.5">
+                    <label for="project-brief" class="block text-xs font-semibold text-slate-300">Project Details &amp; Goals <span class="text-amber-400">*</span></label>
+                    <span id="brief-count" class="text-[11px] text-slate-500">0 / 1500</span>
+                  </div>
+                  <textarea id="project-brief" name="brief" rows="4" maxlength="1500" required
+                            placeholder="Share your technical requirements (target platform, firmware/crypto scope) or creative vision (format, resolution, visual mood, deliverables)..."
+                            class="w-full rounded-xl bg-obsidian/90 border border-slate-700/90 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition-colors resize-y"></textarea>
+                  <p id="err-brief" class="hidden text-xs text-rose-400 mt-1">Please share at least a short description of your project (15+ characters).</p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                  <p class="text-xs text-slate-400">Generates a ready-to-send email brief addressed to <span class="text-slate-200">max7564@gmail.com</span>.</p>
+                  <button type="submit"
+                          class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-slate-950 bg-gradient-to-r from-sky-400 to-amber-400 hover:from-sky-300 hover:to-amber-300 transition-all shadow-lg shrink-0">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    <span>Prepare Work Request</span>
+                  </button>
+                </div>
+              </form>
+
+              <!-- Submission Confirmation Panel -->
+              <div id="request-confirmation" class="hidden space-y-5">
+                <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-800">
+                  <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center shrink-0 mt-0.5">
+                      <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400"></i>
+                    </div>
+                    <div>
+                      <h3 class="text-lg font-bold text-white">Work Request Brief Ready</h3>
+                      <p class="text-xs text-slate-400 mt-0.5">Reference ID: <span id="confirm-ref" class="text-sky-300 font-mono font-semibold"></span></p>
+                    </div>
+                  </div>
+                  <button id="new-request-btn" type="button"
+                          class="text-xs font-medium text-slate-400 hover:text-white px-3 py-1.5 rounded-lg border border-slate-700 hover:bg-slate-800 transition-colors">
+                    New Request
+                  </button>
+                </div>
+
+                <div id="confirm-summary" class="rounded-xl bg-obsidian/80 border border-slate-800 p-4 text-xs sm:text-sm text-slate-300 space-y-2 font-mono whitespace-pre-wrap"></div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                  <a id="confirm-mailto-link" href="mailto:max7564@gmail.com"
+                     class="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold text-slate-950 bg-gradient-to-r from-sky-400 to-amber-400 hover:from-sky-300 hover:to-amber-300 transition-all shadow-lg">
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                    <span>Send via Email App</span>
+                  </a>
+                  <button id="copy-brief-btn" type="button"
+                          class="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors">
+                    <i data-lucide="copy" class="w-4 h-4 text-sky-400"></i>
+                    <span>Copy Formatted Brief</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-obsidian py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="font-semibold text-slate-200">Max Kim (Donghyun Kim)</span>
+        <span>·</span>
+        <span>Quantum Cyber Security Engineering &amp; AI Art Studio</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="#services" class="hover:text-white transition-colors">Services</a>
+        <a href="#awards" class="hover:text-white transition-colors">Awards</a>
+        <a href="#contact" class="hover:text-white transition-colors">Request Work</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Artwork Lightbox Modal -->
+  <div id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-title"
+       class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-obsidian/90 backdrop-blur-md">
+    <div class="glass-card rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl border border-slate-700/80">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-800">
+        <div>
+          <span id="lightbox-badge" class="text-[11px] font-semibold uppercase tracking-wider text-amber-300"></span>
+          <h3 id="lightbox-title" class="text-lg font-bold text-white mt-0.5"></h3>
+        </div>
+        <button id="lightbox-close" type="button" aria-label="Close artwork preview"
+                class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="bg-slate-950 flex items-center justify-center max-h-[60vh] overflow-hidden">
+        <img id="lightbox-img" src="" alt="" class="w-full h-full max-h-[60vh] object-contain" />
+      </div>
+      <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <p id="lightbox-desc" class="text-sm text-slate-300 leading-relaxed"></p>
+        <button id="lightbox-inquire" type="button"
+                class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-950 bg-gradient-to-r from-sky-400 to-amber-400 hover:from-sky-300 hover:to-amber-300 shrink-0 transition-all">
+          <span>Commission Similar</span>
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const EMAIL_ADDRESS = 'max7564@gmail.com';
+    const STORAGE_KEY = 'max_kim_work_requests_v1';
+
+    const SERVICES = [
+      {
+        id: 'pqc-software',
+        discipline: 'quantum',
+        badge: 'Software Engineering',
+        title: 'Quantum Cyber Security — Software',
+        selectValue: 'Quantum Cyber Security — Software',
+        icon: 'shield-alert',
+        description: 'Post-quantum and keypair cryptographic design, protocol implementation, and security hardening across Python, C, and C++ applications.',
+        deliverables: ['Keypair & PQC Integration', 'C/C++ & Python Security Modules', 'Cryptographic Code Review'],
+      },
+      {
+        id: 'pqc-firmware',
+        discipline: 'quantum',
+        badge: 'Firmware & Hardware',
+        title: 'Quantum Cyber Security — Firmware',
+        selectValue: 'Quantum Cyber Security — Firmware',
+        icon: 'cpu',
+        description: 'Embedded and hardware-aware firmware security engineering grounded in Electrical Engineering, Verilog/VHDL, and dedicated lab verification.',
+        deliverables: ['Embedded Firmware Hardening', 'Verilog / VHDL Security Logic', 'Hardware-in-the-Loop Testing'],
+      },
+      {
+        id: 'security-arch',
+        discipline: 'quantum',
+        badge: 'Architecture & Cloud',
+        title: 'Quantum-Resilient Architecture',
+        selectValue: 'Security Architecture & Cloud Consulting',
+        icon: 'lock',
+        description: 'End-to-end threat modeling, quantum-migration roadmaps, and Microsoft Azure cloud security maintenance for technical teams.',
+        deliverables: ['PQC Migration Strategy', 'Microsoft Azure Maintenance', 'Threat & Risk Assessment'],
+      },
+      {
+        id: 'ai-artwork',
+        discipline: 'creative',
+        badge: 'Editorial & Fine Art',
+        title: 'AI Artwork & Cover Illustration',
+        selectValue: 'AI Artwork & Editorial Illustration',
+        icon: 'sparkles',
+        description: 'Award-winning generative and procedural digital artwork tailored for magazine covers, books, exhibitions, and brand worlds.',
+        deliverables: ['Magazine & Book Cover Art', 'High-Res Gallery Prints', 'Procedural & AI Hybrid Art'],
+      },
+      {
+        id: 'poster-design',
+        discipline: 'creative',
+        badge: 'Print & Campaign',
+        title: 'Campaign & Exhibition Posters',
+        selectValue: 'Poster Design (Print & Campaign)',
+        icon: 'image',
+        description: 'Print-ready A2 / 300 dpi posters combining editorial composition, conceptual storytelling, and refined typography for events and campaigns.',
+        deliverables: ['300 dpi Print-Ready Masters', 'Cultural & Concept Posters', 'Campaign Key Visuals'],
+      },
+      {
+        id: 'ai-film',
+        discipline: 'creative',
+        badge: 'Motion & Cinema',
+        title: 'AI Movies & Animated Shorts',
+        selectValue: 'AI Short Film & Motion Direction',
+        icon: 'film',
+        description: 'Concept-to-screen direction for AI-assisted movies, procedural animations, and visual teasers with cohesive narrative pacing.',
+        deliverables: ['Short Film Direction', 'Procedural Motion & Storyboards', 'Trailer & Visual Concepts'],
+      },
+    ];
+
+    const AWARDS = [
+      {
+        id: 'aicu-grand',
+        category: 'award',
+        tier: 'Grand Prize',
+        date: 'Dec 2026',
+        title: 'AICU Magazine Vol. 31 Cover Sprint (C2611)',
+        org: 'AICU Japan',
+        work: '“Six Lights, One Star”',
+        detail: 'Awarded Grand Prize and published as the front cover artwork for AICU Magazine Vol. 31: “2026 Year in Review” (Kindle & Paperback).',
+        accent: 'amber',
+      },
+      {
+        id: 'magicshot-1st',
+        category: 'award',
+        tier: '1st Place Winner',
+        date: 'Nov 2026',
+        title: 'MagicShot Ultimate Thanksgiving Feast Challenge',
+        org: 'MagicShot AI (@maxcloudstudio)',
+        work: '1st Place Winning Entry',
+        detail: 'Selected as the 1st Place Winner out of international creative AI entries, awarded top challenge honors and prize credits.',
+        accent: 'amber',
+      },
+      {
+        id: 'aicu-hm',
+        category: 'award',
+        tier: 'Honorable Mention',
+        date: 'Dec 2026',
+        title: 'AICU Magazine Vol. 31 Cover Sprint (C2611)',
+        org: 'AICU Japan',
+        work: '“Saki’s Museum of Memories”',
+        detail: 'Recognized with an Honorable Mention and featured on the back cover of the AICU Magazine Vol. 31 paperback edition.',
+        accent: 'amber',
+      },
+      {
+        id: 'ai-creation-2026',
+        category: 'award',
+        tier: '1st Round Pass',
+        date: '2026',
+        title: '2nd AI Creation Contest (제2회 AI 창조공모대전)',
+        org: 'AI Creation Contest 2026',
+        work: '1st Round Selection (1차 합격)',
+        detail: 'Passed the 1st-round screening of the 2026 2nd AI Creation Contest (concluded at 1st-round pass without entering the paid 2nd-round judging stage).',
+        accent: 'amber',
+      },
+      {
+        id: 'patent-2014',
+        category: 'credential',
+        tier: 'Registered Patent',
+        date: 'Sep 2014',
+        title: 'Employee Corporate Card Management System',
+        org: 'Intellectual Property',
+        work: 'Systems & Software Invention',
+        detail: 'Registered patent demonstrating early systems architecture and technical invention alongside Electrical Engineering training at NYU Tandon.',
+        accent: 'sky',
+      },
+    ];
+
+    const SHOWCASE_VISUALS = [
+      {
+        id: 'six-lights',
+        title: 'Six Lights, One Star',
+        badge: 'Grand Prize · AICU Vol. 31 Front Cover',
+        image: 'assets/six-lights-one-star.jpg',
+        serviceTarget: 'AI Artwork & Editorial Illustration',
+        description: 'Grand Prize-winning editorial concept celebrating convergence, luminous storytelling, and gallery-grade atmospheric composition for AICU Magazine Vol. 31.',
+      },
+      {
+        id: 'saki-museum',
+        title: "Saki's Museum of Memories",
+        badge: 'Honorable Mention · AICU Vol. 31 Back Cover',
+        image: 'assets/sakis-museum-of-memories.jpg',
+        serviceTarget: 'Poster Design (Print & Campaign)',
+        description: 'Emotive narrative visual worldbuilding exploring memory and architectural light, featured on the back cover of AICU Magazine Vol. 31 paperback.',
+      },
+      {
+        id: 'quantum-lattice',
+        title: 'Post-Quantum Lattice & Firmware Systems',
+        badge: 'Quantum Cyber Security Engineering',
+        image: 'assets/hero-quantum-art.jpg',
+        serviceTarget: 'Quantum Cyber Security — Firmware',
+        description: 'Visualizing quantum-resilient keypair cryptography and embedded firmware architecture engineered for next-generation software and hardware defense.',
+      },
+    ];
+
+    let activeDisciplineFilter = 'all';
+    let activeAwardFilter = 'all';
+    let lastFormattedBrief = '';
+    let activeLightboxItem = null;
+    let toastTimer = null;
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMsg);
+        }).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('Could not copy automatically — please select and copy.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function renderServices() {
+      const grid = document.getElementById('services-grid');
+      const filtered = activeDisciplineFilter === 'all'
+        ? SERVICES
+        : SERVICES.filter(s => s.discipline === activeDisciplineFilter);
+
+      grid.innerHTML = filtered.map(service => {
+        const isQuantum = service.discipline === 'quantum';
+        const badgeCls = isQuantum
+          ? 'bg-sky-500/15 text-sky-300 border-sky-400/25'
+          : 'bg-amber-500/15 text-amber-300 border-amber-400/25';
+        const iconBg = isQuantum
+          ? 'bg-sky-500/10 border-sky-400/20 text-sky-400'
+          : 'bg-amber-500/10 border-amber-400/20 text-amber-400';
+        const btnHover = isQuantum
+          ? 'hover:border-sky-400/50 hover:text-sky-300'
+          : 'hover:border-amber-400/50 hover:text-amber-300';
+
+        return `
+          <article class="glass-card rounded-2xl p-6 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <div class="w-11 h-11 rounded-xl border ${iconBg} flex items-center justify-center">
+                  <i data-lucide="${service.icon}" class="w-5 h-5"></i>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold border ${badgeCls}">
+                  ${service.badge}
+                </span>
+              </div>
+              <h3 class="text-lg font-bold text-white tracking-tight">${service.title}</h3>
+              <p class="text-sm text-slate-400 mt-2.5 leading-relaxed">${service.description}</p>
+              <ul class="mt-4 space-y-1.5">
+                ${service.deliverables.map(item => `
+                  <li class="flex items-center gap-2 text-xs text-slate-300">
+                    <i data-lucide="check" class="w-3.5 h-3.5 ${isQuantum ? 'text-sky-400' : 'text-amber-400'} shrink-0"></i>
+                    <span>${item}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-800/80">
+              <button type="button" data-select-service="${service.selectValue}"
+                      class="request-service-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-200 bg-obsidian/70 border border-slate-700/80 ${btnHover} transition-colors">
+                <span>Request This Service</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function renderAwards() {
+      const grid = document.getElementById('awards-grid');
+      const filtered = activeAwardFilter === 'all'
+        ? AWARDS
+        : AWARDS.filter(a => a.category === activeAwardFilter);
+
+      grid.innerHTML = filtered.map(item => {
+        const isAmber = item.accent === 'amber';
+        const pillCls = isAmber
+          ? 'bg-amber-500/15 text-amber-300 border-amber-400/30'
+          : 'bg-sky-500/15 text-sky-300 border-sky-400/30';
+        const iconName = isAmber ? 'trophy' : 'award';
+        const iconColor = isAmber ? 'text-amber-400' : 'text-sky-400';
+
+        return `
+          <article class="glass-card rounded-2xl p-6 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border ${pillCls}">
+                  <i data-lucide="${iconName}" class="w-3.5 h-3.5 ${iconColor}"></i>
+                  ${item.tier}
+                </span>
+                <span class="text-xs font-medium text-slate-400">${item.date}</span>
+              </div>
+              <div>
+                <h3 class="text-lg font-bold text-white leading-snug">${item.title}</h3>
+                <p class="text-xs font-medium text-slate-400 mt-1">${item.org} · <span class="text-slate-200">${item.work}</span></p>
+              </div>
+              <p class="text-sm text-slate-300 leading-relaxed">${item.detail}</p>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function renderShowcase() {
+      const grid = document.getElementById('featured-visuals-grid');
+      grid.innerHTML = SHOWCASE_VISUALS.map(work => `
+        <button type="button" data-open-work="${work.id}"
+                class="showcase-card group text-left glass-card rounded-2xl overflow-hidden transition-all duration-200 hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-amber-400">
+          <div class="relative aspect-[4/3] bg-slate-950 overflow-hidden">
+            <img src="${work.image}" alt="${work.title}"
+                 class="w-full h-full object-cover max-w-full transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-transparent"></div>
+            <span class="absolute top-3 right-3 p-2 rounded-lg bg-obsidian/70 border border-slate-700/80 text-slate-200 opacity-85 group-hover:opacity-100">
+              <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+            </span>
+          </div>
+          <div class="p-5">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-amber-300">${work.badge}</p>
+            <h3 class="text-base font-bold text-white mt-1 group-hover:text-sky-300 transition-colors">${work.title}</h3>
+            <p class="text-xs text-slate-400 mt-2 leading-relaxed line-clamp-2">${work.description}</p>
+          </div>
+        </button>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    function jumpToContactWithService(serviceValue) {
+      const select = document.getElementById('service-type');
+      const form = document.getElementById('work-request-form');
+      const confirmation = document.getElementById('request-confirmation');
+      const card = document.getElementById('contact-form-card');
+
+      // Show form if confirmation panel was open
+      confirmation.classList.add('hidden');
+      form.classList.remove('hidden');
+
+      if (select) {
+        select.value = serviceValue;
+      }
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      card.classList.remove('form-highlight');
+      void card.offsetWidth;
+      card.classList.add('form-highlight');
+      showToast('Selected: ' + serviceValue);
+    }
+
+    function openLightbox(workId) {
+      const work = SHOWCASE_VISUALS.find(w => w.id === workId);
+      if (!work) return;
+      activeLightboxItem = work;
+      document.getElementById('lightbox-badge').textContent = work.badge;
+      document.getElementById('lightbox-title').textContent = work.title;
+      const img = document.getElementById('lightbox-img');
+      img.src = work.image;
+      img.alt = work.title;
+      document.getElementById('lightbox-desc').textContent = work.description;
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+      activeLightboxItem = null;
+    }
+
+    function loadSavedInquiries() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveInquiries(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 6)));
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+    }
+
+    function renderRecentInquiries() {
+      const list = loadSavedInquiries();
+      const panel = document.getElementById('recent-inquiries-panel');
+      const container = document.getElementById('recent-inquiries-list');
+
+      if (!list.length) {
+        panel.classList.add('hidden');
+        return;
+      }
+
+      panel.classList.remove('hidden');
+      container.innerHTML = list.map(item => `
+        <div class="p-3 rounded-xl bg-obsidian/80 border border-slate-800 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p class="text-xs font-semibold text-white truncate">${item.service}</p>
+            <p class="text-[11px] text-slate-400 truncate">${item.ref} · ${item.timeline} · ${item.budget}</p>
+          </div>
+          <button type="button" data-copy-ref="${item.ref}"
+                  class="copy-saved-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 shrink-0">
+            Copy
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function handleFormSubmit(event) {
+      event.preventDefault();
+      const nameInput = document.getElementById('client-name');
+      const emailInput = document.getElementById('client-email');
+      const orgInput = document.getElementById('client-org');
+      const serviceInput = document.getElementById('service-type');
+      const timelineInput = document.getElementById('timeline');
+      const budgetInput = document.getElementById('budget');
+      const briefInput = document.getElementById('project-brief');
+
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+      const org = orgInput.value.trim() || 'Independent / Not specified';
+      const service = serviceInput.value;
+      const timeline = timelineInput.value;
+      const budget = budgetInput.value;
+      const brief = briefInput.value.trim();
+
+      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      let valid = true;
+
+      document.getElementById('err-name').classList.toggle('hidden', name.length > 0);
+      if (!name) valid = false;
+
+      document.getElementById('err-email').classList.toggle('hidden', emailValid);
+      if (!emailValid) valid = false;
+
+      document.getElementById('err-brief').classList.toggle('hidden', brief.length >= 15);
+      if (brief.length < 15) valid = false;
+
+      if (!valid) {
+        showToast('Please complete the highlighted fields.');
+        return;
+      }
+
+      const ref = 'MK-' + Math.random().toString(36).substring(2, 6).toUpperCase() + '-' + new Date().getFullYear();
+      const formattedBrief = [
+        'WORK REQUEST — ' + ref,
+        '----------------------------------------',
+        'From: ' + name + ' (' + email + ')',
+        'Organization: ' + org,
+        'Service: ' + service,
+        'Timeline: ' + timeline,
+        'Budget: ' + budget,
+        '',
+        'Project Details:',
+        brief,
+      ].join('\n');
+
+      lastFormattedBrief = formattedBrief;
+
+      const subject = encodeURIComponent('[Work Request ' + ref + '] ' + service + ' — ' + name);
+      const body = encodeURIComponent(formattedBrief);
+      document.getElementById('confirm-ref').textContent = ref;
+      document.getElementById('confirm-summary').textContent = formattedBrief;
+      document.getElementById('confirm-mailto-link').href = 'mailto:' + EMAIL_ADDRESS + '?subject=' + subject + '&body=' + body;
+
+      const existing = loadSavedInquiries();
+      existing.unshift({ ref, name, service, timeline, budget, formattedBrief });
+      saveInquiries(existing);
+      renderRecentInquiries();
+
+      document.getElementById('work-request-form').classList.add('hidden');
+      document.getElementById('request-confirmation').classList.remove('hidden');
+      showToast('Work request brief prepared!');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderServices();
+      renderAwards();
+      renderShowcase();
+      renderRecentInquiries();
+      lucide.createIcons();
+
+      // Mobile menu toggle
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileBtn.addEventListener('click', () => {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden', isOpen);
+        mobileBtn.setAttribute('aria-expanded', String(!isOpen));
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Copy email buttons
+      document.getElementById('nav-copy-email').addEventListener('click', () => {
+        copyText(EMAIL_ADDRESS, 'Email copied: ' + EMAIL_ADDRESS);
+      });
+      document.getElementById('contact-copy-email').addEventListener('click', () => {
+        copyText(EMAIL_ADDRESS, 'Email copied: ' + EMAIL_ADDRESS);
+      });
+
+      // Service filter tabs
+      document.querySelectorAll('.service-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeDisciplineFilter = btn.getAttribute('data-service-filter');
+          document.querySelectorAll('.service-filter-btn').forEach(b => {
+            const active = b === btn;
+            b.setAttribute('aria-selected', String(active));
+            b.classList.toggle('bg-slate-800', active);
+            b.classList.toggle('text-white', active);
+            b.classList.toggle('shadow', active);
+            b.classList.toggle('text-slate-400', !active);
+          });
+          renderServices();
+        });
+      });
+
+      // Delegate service card "Request This Service" buttons
+      document.getElementById('services-grid').addEventListener('click', (e) => {
+        const btn = e.target.closest('.request-service-btn');
+        if (!btn) return;
+        jumpToContactWithService(btn.getAttribute('data-select-service'));
+      });
+
+      // Award filter tabs
+      document.querySelectorAll('.award-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeAwardFilter = btn.getAttribute('data-award-filter');
+          document.querySelectorAll('.award-filter-btn').forEach(b => {
+            const active = b === btn;
+            b.setAttribute('aria-selected', String(active));
+            b.classList.toggle('bg-slate-800', active);
+            b.classList.toggle('text-white', active);
+            b.classList.toggle('text-slate-400', !active);
+          });
+          renderAwards();
+        });
+      });
+
+      // Delegate showcase lightbox open
+      document.getElementById('featured-visuals-grid').addEventListener('click', (e) => {
+        const card = e.target.closest('.showcase-card');
+        if (!card) return;
+        openLightbox(card.getAttribute('data-open-work'));
+      });
+
+      // Lightbox controls
+      document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+      document.getElementById('lightbox-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'lightbox-modal') closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && activeLightboxItem) closeLightbox();
+      });
+      document.getElementById('lightbox-inquire').addEventListener('click', () => {
+        if (!activeLightboxItem) return;
+        const target = activeLightboxItem.serviceTarget;
+        closeLightbox();
+        jumpToContactWithService(target);
+      });
+
+      // Live character counter
+      const briefEl = document.getElementById('project-brief');
+      const countEl = document.getElementById('brief-count');
+      briefEl.addEventListener('input', () => {
+        countEl.textContent = briefEl.value.length + ' / 1500';
+      });
+
+      // Form submit & confirmation buttons
+      document.getElementById('work-request-form').addEventListener('submit', handleFormSubmit);
+      document.getElementById('copy-brief-btn').addEventListener('click', () => {
+        if (lastFormattedBrief) copyText(lastFormattedBrief, 'Formatted work brief copied!');
+      });
+      document.getElementById('new-request-btn').addEventListener('click', () => {
+        document.getElementById('work-request-form').reset();
+        countEl.textContent = '0 / 1500';
+        document.getElementById('request-confirmation').classList.add('hidden');
+        document.getElementById('work-request-form').classList.remove('hidden');
+      });
+
+      // Recent inquiries actions
+      document.getElementById('recent-inquiries-list').addEventListener('click', (e) => {
+        const btn = e.target.closest('.copy-saved-btn');
+        if (!btn) return;
+        const ref = btn.getAttribute('data-copy-ref');
+        const found = loadSavedInquiries().find(i => i.ref === ref);
+        if (found) copyText(found.formattedBrief, 'Copied request ' + ref);
+      });
+      document.getElementById('clear-inquiries-btn').addEventListener('click', () => {
+        saveInquiries([]);
+        renderRecentInquiries();
+        showToast('Cleared prepared requests list.');
+      });
+    });
+  </script>
+</body>
+</html>
